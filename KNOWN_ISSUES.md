@@ -33,6 +33,13 @@ Root causes found (2026-10-11, code read, not yet fixed):
   lineHeight 46 (2.4x). Heading is 22px. Needs: body slightly smaller and
   tighter line height so it matches web; decide whether body stays
   NastaliqBold (as web shows) or moves to NastaliqRegular.
+- ALIGNMENT (Android): Urdu body and headings render flush LEFT, ragged
+  right, the opposite of web. Heading accent bar + text also sit on the left.
+  No I18nManager/forceRTL in code. Likely the known RN Android behaviour where
+  textAlign 'right' maps to ALIGN_OPPOSITE of the paragraph direction, which
+  for an RTL Urdu paragraph is left. writingDirection is iOS-only, so it does
+  nothing on Android. Fix to try: on Android use textAlign 'auto' (or 'left')
+  for Urdu, keep 'right' on iOS/web; then recheck the heading row-reverse.
 - "داڑھی" also breaks on web, so the ڑھ gap is the bundled
   NotoNastaliqUrdu font file itself. Try a newer NotoNastaliqUrdu
   (e.g. @expo-google-fonts/noto-nastaliq-urdu) and recheck.
