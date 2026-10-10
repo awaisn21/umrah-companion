@@ -21,7 +21,7 @@ const IMAGE_MAP = {
 const LABELS = {
   ihram_garment: {
     en: { upper: "Upper sheet (Ridā')", lower: 'Lower wrap (Izār)' },
-    ur: { upper: 'اوپر کا کپڑا (رضاع)', lower: 'نیچے کا لِفاف (ازار)' },
+    ur: { upper: 'اوپر کا کپڑا (ردا)', lower: 'نیچے کا لِفاف (ازار)' },
   },
   tawaf_direction: {
     en: {
@@ -36,7 +36,7 @@ const LABELS = {
       rukn: 'رکن یمانی',
       hatim: 'حطیم',
       maqam: 'مقام ابراہیم',
-      ccw: 'گھڑی کی مخالط سمت میں چلیں — کعبہ بائیں طرف رہے',
+      ccw: 'گھڑی کی مخالف سمت میں چلیں — کعبہ بائیں طرف رہے',
     },
   },
   safa_marwa: {

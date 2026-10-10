@@ -332,7 +332,7 @@ export const chapters = [
           {
             type: 'body',
             text:
-              'Maqam Ibrahim is the historic stone on which Prophet Ibrahim ﷺ stood to build the Kaaba. This stone was brought down from Paradise; it would rise as the walls grew higher. Today it is kept in a glass enclosure in front of the Kaaba — the footprints of Ibrahim ﷺ are clearly visible on it.',
+              'Maqam Ibrahim is the historic stone on which Prophet Ibrahim (AS) stood to build the Kaaba. This stone was brought down from Paradise; it would rise as the walls grew higher. Today it is kept in a glass enclosure in front of the Kaaba — the footprints of Ibrahim ﷺ are clearly visible on it.',
           },
           {
             type: 'body',
@@ -386,7 +386,7 @@ export const chapters = [
           {
             type: 'body',
             text:
-              'Safa and Marwah are two hills; walking seven laps between them is Sa\'i. Allah immortalised Hajar\'s ﷺ striving between them. Today markers indicate their locations.',
+              'Safa and Marwah are two hills; walking seven laps between them is Sa\'i. Allah immortalised Hajar\'s (AS) striving between them. Today markers indicate their locations.',
           },
           {
             type: 'arabic',
@@ -427,7 +427,7 @@ export const chapters = [
           {
             type: 'body',
             text:
-              'Walk toward Marwah whilst remembering Allah and reciting Durood. Between the two green markers men briskly pace as Hajar ﷺ hurried; women walk normally.',
+              'Walk toward Marwah whilst remembering Allah and reciting Durood. Between the two green markers men briskly pace as Hajar (AS) hurried; women walk normally.',
           },
           {
             type: 'arabic',
