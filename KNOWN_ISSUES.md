@@ -19,6 +19,24 @@ Already ruled out:
 - textAlign: 'justify' (none in codebase).
 - Bad source text for داڑھی.
 
+Target look (from web build, 2026-10-11): headings bold Nastaliq, body text
+slightly smaller than headings, lines flush to the right edge.
+
+Root causes found (2026-10-11, code read, not yet fixed):
+- components/SectionHeading.jsx sets fontWeight: '700' together with
+  fontFamily 'NastaliqBold'. On Android (and often iOS), a custom font plus
+  fontWeight makes RN look for a bold variant of that family, find none, and
+  fall back to the system font. That is why native headings show a thin
+  Naskh-style font instead of bold Nastaliq. Web ignores this, so it looks right.
+  Fix: remove fontWeight from the Urdu heading; the font file is already bold.
+- components/BodyText.jsx uses 'NastaliqBold' for body too, at 19px with
+  lineHeight 46 (2.4x). Heading is 22px. Needs: body slightly smaller and
+  tighter line height so it matches web; decide whether body stays
+  NastaliqBold (as web shows) or moves to NastaliqRegular.
+- "داڑھی" also breaks on web, so the ڑھ gap is the bundled
+  NotoNastaliqUrdu font file itself. Try a newer NotoNastaliqUrdu
+  (e.g. @expo-google-fonts/noto-nastaliq-urdu) and recheck.
+
 Leads to check when fixing:
 - Paragraph Text style in app/reader.jsx: textAlign / writingDirection combo.
   On Android, 'right'/'left' and RTL start/end semantics can flip; try
