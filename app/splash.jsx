@@ -47,7 +47,7 @@ export default function SplashRoute() {
 
   return (
     <View style={styles.bg}>
-      <StatusBar barStyle="light-content" backgroundColor="#140E06" />
+      <StatusBar barStyle="dark-content" backgroundColor="#F3E9DA" />
 
       {/* Bismillah */}
       <Animated.View style={[styles.bismillahWrap, { opacity: bismillahOpacity }]}>
@@ -92,7 +92,7 @@ export default function SplashRoute() {
 const styles = StyleSheet.create({
   bg: {
     flex: 1,
-    backgroundColor: '#140E06',
+    backgroundColor: '#F3E9DA',
     alignItems: 'center',
     justifyContent: 'center',
     paddingHorizontal: 24,
@@ -105,7 +105,7 @@ const styles = StyleSheet.create({
   bismillah: {
     fontFamily: 'NotoNaskhBold',
     fontSize: 18,
-    color: '#C9A84C',
+    color: '#8E6A1E',
     textAlign: 'center',
     letterSpacing: 0.5,
     opacity: 0.85,
@@ -124,8 +124,8 @@ const styles = StyleSheet.create({
     height: RING,
     borderRadius: RING / 2,
     borderWidth: 1.5,
-    borderColor: '#E0C170',
-    opacity: 0.7,
+    borderColor: '#B8913A',
+    opacity: 0.8,
   },
   ringDeco2: {
     position: 'absolute',
@@ -133,8 +133,8 @@ const styles = StyleSheet.create({
     height: RING - 14,
     borderRadius: (RING - 14) / 2,
     borderWidth: 0.5,
-    borderColor: '#C9A84C',
-    opacity: 0.4,
+    borderColor: '#B8913A',
+    opacity: 0.5,
   },
   kaaba: {
     width: KAABA,
@@ -147,7 +147,7 @@ const styles = StyleSheet.create({
   title: {
     fontFamily: 'Poppins-Bold',
     fontSize: 26,
-    color: '#E0C170',
+    color: '#7A5A12',
     letterSpacing: 4,
     textAlign: 'center',
   },
@@ -160,18 +160,18 @@ const styles = StyleSheet.create({
   divLine: {
     flex: 1,
     height: 1,
-    backgroundColor: '#C9A84C',
+    backgroundColor: '#B8913A',
     opacity: 0.5,
   },
   diamondChar: {
     fontSize: 8,
-    color: '#C9A84C',
+    color: '#B8913A',
     opacity: 0.7,
   },
   subtitle: {
     fontFamily: 'NotoNaskh',
     fontSize: 15,
-    color: '#D4B896',
+    color: '#6B5232',
     textAlign: 'center',
     opacity: 0.85,
   },
@@ -183,7 +183,7 @@ const styles = StyleSheet.create({
   tag: {
     fontFamily: 'Poppins-Regular',
     fontSize: 11,
-    color: '#7A6040',
+    color: '#8A7050',
     letterSpacing: 2,
     textAlign: 'center',
   },
