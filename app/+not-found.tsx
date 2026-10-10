@@ -1,19 +1,33 @@
+import { useAppTheme } from '../context/ThemeContext';
 import { Link, Stack } from 'expo-router';
-import { StyleSheet } from 'react-native';
-
-import { ThemedText } from '@/components/ThemedText';
-import { ThemedView } from '@/components/ThemedView';
+import { StyleSheet, Text, View } from 'react-native';
 
 export default function NotFoundScreen() {
+  const { theme, lang } = useAppTheme();
+  const isUrdu = lang === 'ur';
+  const fontFamily = isUrdu ? 'NastaliqBold' : 'Poppins-Bold';
+
   return (
     <>
       <Stack.Screen options={{ title: 'Oops!' }} />
-      <ThemedView style={styles.container}>
-        <ThemedText type="title">This screen does not exist.</ThemedText>
-        <Link href="/" style={styles.link}>
-          <ThemedText type="link">Go to home screen!</ThemedText>
+      <View style={[styles.container, { backgroundColor: theme.bg }]}>
+        <Text
+          style={[
+            styles.title,
+            { color: theme.text, fontFamily, lineHeight: isUrdu ? 36 : 26 },
+          ]}>
+          {isUrdu ? 'یہ صفحہ موجود نہیں' : 'This screen does not exist.'}
+        </Text>
+        <Link href="/home" replace style={styles.link}>
+          <Text
+            style={[
+              styles.linkText,
+              { color: theme.accent, fontFamily, lineHeight: isUrdu ? 32 : 22 },
+            ]}>
+            {isUrdu ? 'ہوم پر جائیں' : 'Go to home screen'}
+          </Text>
         </Link>
-      </ThemedView>
+      </View>
     </>
   );
 }
@@ -25,8 +39,16 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     padding: 20,
   },
+  title: {
+    fontSize: 18,
+    textAlign: 'center',
+  },
   link: {
     marginTop: 15,
     paddingVertical: 15,
+  },
+  linkText: {
+    fontSize: 15,
+    textAlign: 'center',
   },
 });

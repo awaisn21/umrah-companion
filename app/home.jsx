@@ -111,7 +111,14 @@ export default function HomeScreen() {
                   styles.continueLabel,
                   { color: theme.accent },
                   isUrdu
-                    ? { fontFamily: 'NastaliqBold', letterSpacing: 0, textTransform: 'none', textAlign: 'right' }
+                    ? {
+                        fontFamily: 'NastaliqBold',
+                        fontSize: 14,
+                        lineHeight: 26,
+                        letterSpacing: 0,
+                        textTransform: 'none',
+                        textAlign: 'right',
+                      }
                     : { fontFamily: 'Poppins-Medium' },
                 ]}>
                 {t.continueLabel}
@@ -122,6 +129,8 @@ export default function HomeScreen() {
                   {
                     color: theme.text,
                     fontFamily: isUrdu ? 'NastaliqBold' : 'Poppins-Bold',
+                    fontSize: isUrdu ? 18 : 15,
+                    lineHeight: isUrdu ? 32 : 20,
                     textAlign: isUrdu ? 'right' : 'left',
                   },
                 ]}>

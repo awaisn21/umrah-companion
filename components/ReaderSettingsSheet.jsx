@@ -15,6 +15,11 @@ export default function ReaderSettingsSheet({ visible, onClose }) {
   const { theme, mode, toggleMode, textScale, setTextScale, lang } = useAppTheme();
   const isUrdu = lang === 'ur';
   const minScale = isUrdu ? 0.9 : 0.8;
+  // An 11px uppercase label with letter spacing is unreadable in Nastaliq — the
+  // transform does nothing and the spacing breaks the letter joins.
+  const labelStyle = isUrdu
+    ? { fontFamily: 'NastaliqBold', fontSize: 15, lineHeight: 28, letterSpacing: 0, textTransform: 'none', textAlign: 'right' }
+    : { fontFamily: 'Poppins-Medium', textAlign: 'left' };
 
   return (
     <Modal visible={visible} transparent animationType="slide" onRequestClose={onClose}>
@@ -27,7 +32,8 @@ export default function ReaderSettingsSheet({ visible, onClose }) {
           <Text
             style={[
               styles.sectionLabel,
-              { color: theme.muted, fontFamily: isUrdu ? 'NastaliqBold' : 'Poppins-Medium', textAlign: isUrdu ? 'right' : 'left' },
+              { color: theme.muted },
+              labelStyle,
             ]}>
             {isUrdu ? 'تھیم' : 'Theme'}
           </Text>
@@ -56,6 +62,8 @@ export default function ReaderSettingsSheet({ visible, onClose }) {
                   {
                     color: mode === 'light' ? theme.text : theme.muted,
                     fontFamily: isUrdu ? 'NastaliqBold' : 'Poppins-Medium',
+                    fontSize: isUrdu ? 16 : 14,
+                    lineHeight: isUrdu ? 30 : 18,
                   },
                 ]}>
                 {isUrdu ? 'روشن' : 'Light'}
@@ -86,6 +94,8 @@ export default function ReaderSettingsSheet({ visible, onClose }) {
                   {
                     color: mode === 'dark' ? theme.text : theme.muted,
                     fontFamily: isUrdu ? 'NastaliqBold' : 'Poppins-Medium',
+                    fontSize: isUrdu ? 16 : 14,
+                    lineHeight: isUrdu ? 30 : 18,
                   },
                 ]}>
                 {isUrdu ? 'تاریک' : 'Dark'}
@@ -100,7 +110,8 @@ export default function ReaderSettingsSheet({ visible, onClose }) {
             <Text
               style={[
                 styles.sectionLabel,
-                { color: theme.muted, fontFamily: isUrdu ? 'NastaliqBold' : 'Poppins-Medium', marginBottom: 0, textAlign: isUrdu ? 'right' : 'left' },
+                { color: theme.muted, marginBottom: 0 },
+                labelStyle,
               ]}>
               {isUrdu ? 'حروف کا سائز' : 'Text size'}
             </Text>
@@ -151,7 +162,15 @@ export default function ReaderSettingsSheet({ visible, onClose }) {
             accessibilityRole="button"
             accessibilityLabel={isUrdu ? 'ٹھیک ہے' : 'Done'}
             onPress={onClose}>
-            <Text style={[styles.doneBtnText, { fontFamily: isUrdu ? 'NastaliqBold' : 'Poppins-Bold' }]}>
+            <Text
+              style={[
+                styles.doneBtnText,
+                {
+                  fontFamily: isUrdu ? 'NastaliqBold' : 'Poppins-Bold',
+                  fontSize: isUrdu ? 18 : 16,
+                  lineHeight: isUrdu ? 32 : 20,
+                },
+              ]}>
               {isUrdu ? 'ٹھیک ہے' : 'Done'}
             </Text>
           </TouchableOpacity>

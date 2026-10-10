@@ -1,5 +1,6 @@
 import React from 'react';
 import { Image, StyleSheet, Text, View } from 'react-native';
+import { useAppTheme } from '../context/ThemeContext';
 
 function Label({ children, color, small, lang }) {
   const fontFamily =
@@ -63,6 +64,7 @@ const LABELS = {
 };
 
 export default function DiagramCard({ diagramId, lang, theme }) {
+  const { mode } = useAppTheme();
   const stroke = theme.text;
   const L = LABELS[diagramId];
   const lc = lang === 'ur' ? 'ur' : 'en';
@@ -71,7 +73,14 @@ export default function DiagramCard({ diagramId, lang, theme }) {
   return (
     <View style={[styles.card, { borderColor: theme.border, backgroundColor: theme.card }]}>
       {source ? (
-        <Image source={source} style={styles.image} resizeMode="contain" />
+        <Image
+          source={source}
+          // The diagrams are dark line art on a transparent background, which
+          // all but disappears on the dark card. Tint them to the body colour
+          // in dark mode; light mode keeps the artwork exactly as drawn.
+          style={[styles.image, mode === 'dark' && { tintColor: theme.text }]}
+          resizeMode="contain"
+        />
       ) : null}
       {diagramId === 'ihram_garment' && (
         <>

@@ -116,11 +116,14 @@ export default function ReaderScreen() {
 
   const chapterId = Number(params.chapter) || 1;
   const sourceChapters = useMemo(() => (lang === 'ur' ? chaptersUr : chaptersEn), [lang]);
-  const chapterIndex = useMemo(
-    () => sourceChapters.findIndex((item) => item.id === chapterId),
-    [chapterId, sourceChapters],
-  );
-  const chapter = sourceChapters[chapterIndex] ?? sourceChapters[0];
+  // An unknown chapter id (stale deep link, hand-edited URL) must fall back to
+  // the first chapter *including* its index: a -1 index silently poisoned the
+  // global page offset and made "next chapter" loop back on itself.
+  const chapterIndex = useMemo(() => {
+    const found = sourceChapters.findIndex((item) => item.id === chapterId);
+    return found >= 0 ? found : 0;
+  }, [chapterId, sourceChapters]);
+  const chapter = sourceChapters[chapterIndex];
   const pages = useMemo(() => normalizePages(chapter, lang), [chapter, lang]);
   const [pageIndex, setPageIndex] = useState(0);
   const scrollRef = useRef(null);
@@ -197,7 +200,7 @@ export default function ReaderScreen() {
   };
 
   const goToChapter = (id) => {
-    if (id === chapterId) {
+    if (id === chapter.id) {
       setPageIndex(0);
     } else {
       router.replace({ pathname: '/reader', params: { chapter: String(id), page: '0' } });
@@ -222,8 +225,11 @@ export default function ReaderScreen() {
 
   const page = pages[pageIndex];
   const isUrdu = lang === 'ur';
-  const prevLabel = isUrdu ? 'Previous →' : '← Previous';
-  const nextLabel = isUrdu ? '← Next' : 'Next →';
+  // The Urdu labels carry no arrow glyph on purpose: a neutral arrow inside an
+  // RTL run gets reordered by the bidi algorithm and ends up pointing the wrong
+  // way. Direction is already unambiguous from the mirrored button positions.
+  const prevLabel = isUrdu ? 'پچھلا' : '← Previous';
+  const nextLabel = isUrdu ? 'اگلا' : 'Next →';
   const prevA11y = isUrdu ? 'پچھلا صفحہ' : 'Previous page';
   const nextA11y = isUrdu ? 'اگلا صفحہ' : 'Next page';
 
@@ -261,7 +267,13 @@ export default function ReaderScreen() {
           <Text
             style={[
               styles.chapterTitle,
-              { color: theme.accent, fontFamily: isUrdu ? 'NastaliqBold' : 'Poppins-Bold' },
+              {
+                color: theme.accent,
+                fontFamily: isUrdu ? 'NastaliqBold' : 'Poppins-Bold',
+                // Nastaliq ascenders need far more headroom than Latin.
+                fontSize: isUrdu ? 17 : 16,
+                lineHeight: isUrdu ? 30 : 20,
+              },
             ]}
             maxFontSizeMultiplier={1.4}
             numberOfLines={1}>
@@ -271,7 +283,12 @@ export default function ReaderScreen() {
             <Text
               style={[
                 styles.sectionLabel,
-                { color: theme.muted, fontFamily: isUrdu ? 'NastaliqBold' : 'Poppins-Regular' },
+                {
+                  color: theme.muted,
+                  fontFamily: isUrdu ? 'NastaliqBold' : 'Poppins-Regular',
+                  fontSize: isUrdu ? 12 : 11,
+                  lineHeight: isUrdu ? 22 : 14,
+                },
               ]}
               maxFontSizeMultiplier={1.4}
               numberOfLines={1}>
@@ -312,7 +329,12 @@ export default function ReaderScreen() {
         <Text
           style={[
             styles.pageCount,
-            { color: theme.muted, fontFamily: isUrdu ? 'NastaliqBold' : 'Poppins-Regular' },
+            {
+              color: theme.muted,
+              fontFamily: isUrdu ? 'NastaliqBold' : 'Poppins-Regular',
+              fontSize: isUrdu ? 13 : 11,
+              lineHeight: isUrdu ? 24 : 14,
+            },
           ]}
           maxFontSizeMultiplier={1.4}
           numberOfLines={1}>
@@ -381,7 +403,13 @@ export default function ReaderScreen() {
               accessibilityState={{ disabled: !canGoNext }}
               onPress={goNext}>
               <Text
-                style={[styles.navBtnText, { color: canGoNext ? theme.text : theme.muted, fontFamily: 'Poppins-Medium' }]}
+                style={[styles.navBtnText, {
+                  color: canGoNext ? theme.text : theme.muted,
+                  fontFamily: isUrdu ? 'NastaliqBold' : 'Poppins-Medium',
+                  fontSize: isUrdu ? 16 : 14,
+                  lineHeight: isUrdu ? 30 : 18,
+                  writingDirection: 'ltr',
+                }]}
                 maxFontSizeMultiplier={1.4}>
                 {nextLabel}
               </Text>
@@ -394,7 +422,13 @@ export default function ReaderScreen() {
               accessibilityState={{ disabled: !canGoPrev }}
               onPress={goPrev}>
               <Text
-                style={[styles.navBtnText, { color: canGoPrev ? theme.text : theme.muted, fontFamily: 'Poppins-Medium' }]}
+                style={[styles.navBtnText, {
+                  color: canGoPrev ? theme.text : theme.muted,
+                  fontFamily: isUrdu ? 'NastaliqBold' : 'Poppins-Medium',
+                  fontSize: isUrdu ? 16 : 14,
+                  lineHeight: isUrdu ? 30 : 18,
+                  writingDirection: 'ltr',
+                }]}
                 maxFontSizeMultiplier={1.4}>
                 {prevLabel}
               </Text>
@@ -410,7 +444,13 @@ export default function ReaderScreen() {
               accessibilityState={{ disabled: !canGoPrev }}
               onPress={goPrev}>
               <Text
-                style={[styles.navBtnText, { color: canGoPrev ? theme.text : theme.muted, fontFamily: 'Poppins-Medium' }]}
+                style={[styles.navBtnText, {
+                  color: canGoPrev ? theme.text : theme.muted,
+                  fontFamily: isUrdu ? 'NastaliqBold' : 'Poppins-Medium',
+                  fontSize: isUrdu ? 16 : 14,
+                  lineHeight: isUrdu ? 30 : 18,
+                  writingDirection: 'ltr',
+                }]}
                 maxFontSizeMultiplier={1.4}>
                 {prevLabel}
               </Text>
@@ -423,7 +463,13 @@ export default function ReaderScreen() {
               accessibilityState={{ disabled: !canGoNext }}
               onPress={goNext}>
               <Text
-                style={[styles.navBtnText, { color: canGoNext ? theme.text : theme.muted, fontFamily: 'Poppins-Medium' }]}
+                style={[styles.navBtnText, {
+                  color: canGoNext ? theme.text : theme.muted,
+                  fontFamily: isUrdu ? 'NastaliqBold' : 'Poppins-Medium',
+                  fontSize: isUrdu ? 16 : 14,
+                  lineHeight: isUrdu ? 30 : 18,
+                  writingDirection: 'ltr',
+                }]}
                 maxFontSizeMultiplier={1.4}>
                 {nextLabel}
               </Text>
