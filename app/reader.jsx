@@ -233,10 +233,27 @@ export default function ReaderScreen() {
   // The Urdu labels carry no arrow glyph on purpose: a neutral arrow inside an
   // RTL run gets reordered by the bidi algorithm and ends up pointing the wrong
   // way. Direction is already unambiguous from the mirrored button positions.
-  const prevLabel = isUrdu ? 'پچھلا' : '← Previous';
-  const nextLabel = isUrdu ? 'اگلا' : 'Next →';
   const prevA11y = isUrdu ? 'پچھلا صفحہ' : 'Previous page';
   const nextA11y = isUrdu ? 'اگلا صفحہ' : 'Next page';
+
+  // one arrow button; the caller decides which side it sits on
+  const renderNavArrow = (step, icon) => {
+    const goesForward = step === 'next';
+    const enabled = goesForward ? canGoNext : canGoPrev;
+    return (
+      <TouchableOpacity
+        key={step}
+        style={[styles.navBtn, enabled === false && styles.navDisabled]}
+        disabled={enabled === false}
+        accessibilityRole="button"
+        accessibilityLabel={goesForward ? nextA11y : prevA11y}
+        accessibilityState={{ disabled: enabled === false }}
+        hitSlop={8}
+        onPress={goesForward ? goNext : goPrev}>
+        <Ionicons name={icon} size={24} color={enabled ? theme.text : theme.muted} />
+      </TouchableOpacity>
+    );
+  };
 
   // Global progress bar (across all chapters)
   const progressPct = totalAllPages > 0 ? Math.min(100, (globalPageNum / totalAllPages) * 100) : 0;
@@ -396,91 +413,10 @@ export default function ReaderScreen() {
         </ScrollView>
       </View>
 
-      {/* Bottom navigation */}
+      {/* Bottom navigation: urdu reads right to left, so next sits on the left */}
       <View style={[styles.bottomBar, { borderTopColor: theme.border, backgroundColor: theme.bg }]}>
-        {isUrdu ? (
-          <>
-            <TouchableOpacity
-              style={[styles.navBtn, !canGoNext && styles.navDisabled]}
-              disabled={!canGoNext}
-              accessibilityRole="button"
-              accessibilityLabel={nextA11y}
-              accessibilityState={{ disabled: !canGoNext }}
-              onPress={goNext}>
-              <Text
-                style={[styles.navBtnText, {
-                  color: canGoNext ? theme.text : theme.muted,
-                  fontFamily: isUrdu ? 'NastaliqBold' : 'Poppins-Medium',
-                  fontSize: isUrdu ? 16 : 14,
-                  lineHeight: isUrdu ? 30 : 18,
-                  writingDirection: 'ltr',
-                }]}
-                maxFontSizeMultiplier={1.4}>
-                {nextLabel}
-              </Text>
-            </TouchableOpacity>
-            <TouchableOpacity
-              style={[styles.navBtn, !canGoPrev && styles.navDisabled]}
-              disabled={!canGoPrev}
-              accessibilityRole="button"
-              accessibilityLabel={prevA11y}
-              accessibilityState={{ disabled: !canGoPrev }}
-              onPress={goPrev}>
-              <Text
-                style={[styles.navBtnText, {
-                  color: canGoPrev ? theme.text : theme.muted,
-                  fontFamily: isUrdu ? 'NastaliqBold' : 'Poppins-Medium',
-                  fontSize: isUrdu ? 16 : 14,
-                  lineHeight: isUrdu ? 30 : 18,
-                  writingDirection: 'ltr',
-                }]}
-                maxFontSizeMultiplier={1.4}>
-                {prevLabel}
-              </Text>
-            </TouchableOpacity>
-          </>
-        ) : (
-          <>
-            <TouchableOpacity
-              style={[styles.navBtn, !canGoPrev && styles.navDisabled]}
-              disabled={!canGoPrev}
-              accessibilityRole="button"
-              accessibilityLabel={prevA11y}
-              accessibilityState={{ disabled: !canGoPrev }}
-              onPress={goPrev}>
-              <Text
-                style={[styles.navBtnText, {
-                  color: canGoPrev ? theme.text : theme.muted,
-                  fontFamily: isUrdu ? 'NastaliqBold' : 'Poppins-Medium',
-                  fontSize: isUrdu ? 16 : 14,
-                  lineHeight: isUrdu ? 30 : 18,
-                  writingDirection: 'ltr',
-                }]}
-                maxFontSizeMultiplier={1.4}>
-                {prevLabel}
-              </Text>
-            </TouchableOpacity>
-            <TouchableOpacity
-              style={[styles.navBtn, !canGoNext && styles.navDisabled]}
-              disabled={!canGoNext}
-              accessibilityRole="button"
-              accessibilityLabel={nextA11y}
-              accessibilityState={{ disabled: !canGoNext }}
-              onPress={goNext}>
-              <Text
-                style={[styles.navBtnText, {
-                  color: canGoNext ? theme.text : theme.muted,
-                  fontFamily: isUrdu ? 'NastaliqBold' : 'Poppins-Medium',
-                  fontSize: isUrdu ? 16 : 14,
-                  lineHeight: isUrdu ? 30 : 18,
-                  writingDirection: 'ltr',
-                }]}
-                maxFontSizeMultiplier={1.4}>
-                {nextLabel}
-              </Text>
-            </TouchableOpacity>
-          </>
-        )}
+        {renderNavArrow(isUrdu ? 'next' : 'prev', 'arrow-back')}
+        {renderNavArrow(isUrdu ? 'prev' : 'next', 'arrow-forward')}
       </View>
 
       {/* Modals */}
