@@ -4,12 +4,12 @@ import { Stack } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { useEffect } from 'react';
 
-SplashScreen.preventAutoHideAsync();
+SplashScreen.preventAutoHideAsync().catch(() => {});
 
 function AppLayout() {
   const { prefsLoaded } = useAppTheme();
 
-  const [fontsLoaded] = useFonts({
+  const [fontsLoaded, fontError] = useFonts({
     'Poppins-Bold': require('../assets/fonts/Poppins-Bold.ttf'),
     'Poppins-Medium': require('../assets/fonts/Poppins-Medium.ttf'),
     'Poppins-Regular': require('../assets/fonts/Poppins-Regular.ttf'),
@@ -20,11 +20,13 @@ function AppLayout() {
     NastaliqBold: require('../assets/fonts/NotoNastaliqUrdu-Bold.ttf'),
   });
 
-  const ready = fontsLoaded && prefsLoaded;
+  // Never block the app on a font failure — fall back to system fonts instead
+  // of leaving the user on a permanently blank screen.
+  const ready = (fontsLoaded || !!fontError) && prefsLoaded;
 
   useEffect(() => {
     if (ready) {
-      SplashScreen.hideAsync();
+      SplashScreen.hideAsync().catch(() => {});
     }
   }, [ready]);
 

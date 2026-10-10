@@ -13,6 +13,30 @@ const STORAGE = {
   LAST_READ: '@uc_last_read',
 };
 
+const MIN_TEXT_SCALE = 0.8;
+const MAX_TEXT_SCALE = 1.6;
+
+function clampTextScale(value: number) {
+  if (!Number.isFinite(value)) return 1;
+  return Math.min(MAX_TEXT_SCALE, Math.max(MIN_TEXT_SCALE, value));
+}
+
+/** Guards against partially written or hand-edited storage values. */
+function parseLastRead(raw: string): LastRead {
+  try {
+    const parsed = JSON.parse(raw);
+    if (!parsed || typeof parsed !== 'object') return null;
+    const { chapterId, pageIndex } = parsed as Record<string, unknown>;
+    if (!Number.isFinite(chapterId) || !Number.isFinite(pageIndex)) return null;
+    return {
+      chapterId: Number(chapterId),
+      pageIndex: Math.max(0, Math.floor(Number(pageIndex))),
+    };
+  } catch {
+    return null;
+  }
+}
+
 type ThemeContextValue = {
   mode: ThemeMode;
   theme: ReturnType<typeof getTheme>;
@@ -43,10 +67,10 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
         if (langVal === 'en' || langVal === 'ur') setLangState(langVal);
         if (scaleVal) {
           const parsed = parseFloat(scaleVal);
-          if (!isNaN(parsed)) setTextScaleState(parsed);
+          if (!isNaN(parsed)) setTextScaleState(clampTextScale(parsed));
         }
         if (lastReadVal) {
-          try { setLastReadState(JSON.parse(lastReadVal)); } catch {}
+          setLastReadState(parseLastRead(lastReadVal));
         }
       })
       .catch(() => {})
@@ -72,12 +96,14 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   const setTextScale = useCallback((s: number) => {
-    setTextScaleState(s);
-    AsyncStorage.setItem(STORAGE.TEXT_SCALE, String(s)).catch(() => {});
+    const next = clampTextScale(s);
+    setTextScaleState(next);
+    AsyncStorage.setItem(STORAGE.TEXT_SCALE, String(next)).catch(() => {});
   }, []);
 
   const saveLastRead = useCallback((chapterId: number, pageIndex: number) => {
-    const val = { chapterId, pageIndex };
+    if (!Number.isFinite(chapterId) || !Number.isFinite(pageIndex)) return;
+    const val = { chapterId, pageIndex: Math.max(0, Math.floor(pageIndex)) };
     setLastReadState(val);
     AsyncStorage.setItem(STORAGE.LAST_READ, JSON.stringify(val)).catch(() => {});
   }, []);
