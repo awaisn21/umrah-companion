@@ -7,13 +7,13 @@ import { useRouter } from 'expo-router';
 import React, { useMemo } from 'react';
 import {
   Image,
-  SafeAreaView,
   ScrollView,
   StyleSheet,
   Text,
   TouchableOpacity,
   View,
 } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { colors } from '../constants/colors';
 
 export default function HomeScreen() {

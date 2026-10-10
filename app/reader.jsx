@@ -17,13 +17,13 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   Image,
   PanResponder,
-  SafeAreaView,
   ScrollView,
   StyleSheet,
   Text,
   TouchableOpacity,
   View,
 } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
 const URDU_DIGITS = ['۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹'];
 
@@ -123,6 +123,7 @@ export default function ReaderScreen() {
   const chapter = sourceChapters[chapterIndex] ?? sourceChapters[0];
   const pages = useMemo(() => normalizePages(chapter, lang), [chapter, lang]);
   const [pageIndex, setPageIndex] = useState(0);
+  const scrollRef = useRef(null);
 
   // Global page numbering across all chapters (novel-style)
   const allChapterPageCounts = useMemo(
@@ -151,6 +152,12 @@ export default function ReaderScreen() {
     }
   }, [params.page, pages.length]);
 
+  // Every page is a fresh page: start it at the top rather than inheriting the
+  // previous page's scroll offset.
+  useEffect(() => {
+    scrollRef.current?.scrollTo({ y: 0, animated: false });
+  }, [chapter.id, pageIndex]);
+
   // Persist last read position
   useEffect(() => {
     saveLastRead(chapter.id, pageIndex);
@@ -170,7 +177,7 @@ export default function ReaderScreen() {
     if (!hasPrevChapter) return;
     const prevChapter = sourceChapters[chapterIndex - 1];
     const prevPages = normalizePages(prevChapter, lang);
-    router.push({
+    router.replace({
       pathname: '/reader',
       params: { chapter: String(prevChapter.id), page: String(Math.max(0, prevPages.length - 1)) },
     });
@@ -183,7 +190,7 @@ export default function ReaderScreen() {
     }
     if (!hasNextChapter) return;
     const nextChapter = sourceChapters[chapterIndex + 1];
-    router.push({
+    router.replace({
       pathname: '/reader',
       params: { chapter: String(nextChapter.id), page: '0' },
     });
@@ -193,7 +200,7 @@ export default function ReaderScreen() {
     if (id === chapterId) {
       setPageIndex(0);
     } else {
-      router.push({ pathname: '/reader', params: { chapter: String(id), page: '0' } });
+      router.replace({ pathname: '/reader', params: { chapter: String(id), page: '0' } });
     }
   };
 
@@ -219,7 +226,7 @@ export default function ReaderScreen() {
   const nextLabel = isUrdu ? '← Next' : 'Next →';
 
   // Global progress bar (across all chapters)
-  const progressPct = (globalPageNum / totalAllPages) * 100;
+  const progressPct = totalAllPages > 0 ? Math.min(100, (globalPageNum / totalAllPages) * 100) : 0;
 
   // Current section label: first heading on this page
   const currentSection = useMemo(() => {
@@ -232,7 +239,12 @@ export default function ReaderScreen() {
     <SafeAreaView style={[styles.safe, { backgroundColor: theme.bg }]}>
       {/* Top bar */}
       <View style={[styles.topBar, { borderBottomColor: theme.border, flexDirection: isUrdu ? 'row-reverse' : 'row' }]}>
-        <TouchableOpacity onPress={() => router.replace('/home')} style={styles.topBtn} hitSlop={12}>
+        <TouchableOpacity
+          onPress={() => (router.canGoBack() ? router.back() : router.replace('/home'))}
+          style={styles.topBtn}
+          hitSlop={12}
+          accessibilityRole="button"
+          accessibilityLabel={isUrdu ? 'واپس' : 'Back to chapters'}>
           <Ionicons name={isUrdu ? 'arrow-forward' : 'arrow-back'} size={22} color={theme.text} />
         </TouchableOpacity>
 
@@ -313,6 +325,7 @@ export default function ReaderScreen() {
       {/* Content with swipe gesture */}
       <View style={styles.contentArea} {...panResponder.panHandlers}>
         <ScrollView
+          ref={scrollRef}
           style={styles.scroll}
           contentContainerStyle={styles.scrollInner}
           showsVerticalScrollIndicator={false}>

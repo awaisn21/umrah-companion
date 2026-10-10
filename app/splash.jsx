@@ -41,7 +41,9 @@ export default function SplashRoute() {
 
     const t = setTimeout(() => router.replace('/home'), 3000);
     return () => clearTimeout(t);
-  }, []);
+    // `router` is a module-level singleton and the Animated values come from
+    // refs, so every dependency here is stable: the effect still runs once.
+  }, [bismillahOpacity, ringOpacity, ringScale, router, tagOpacity, titleOpacity]);
 
   return (
     <View style={styles.bg}>

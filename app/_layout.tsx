@@ -3,11 +3,12 @@ import { useFonts } from 'expo-font';
 import { Stack } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { useEffect } from 'react';
+import { StatusBar } from 'react-native';
 
 SplashScreen.preventAutoHideAsync().catch(() => {});
 
 function AppLayout() {
-  const { prefsLoaded } = useAppTheme();
+  const { prefsLoaded, mode, theme } = useAppTheme();
 
   const [fontsLoaded, fontError] = useFonts({
     'Poppins-Bold': require('../assets/fonts/Poppins-Bold.ttf'),
@@ -33,12 +34,21 @@ function AppLayout() {
   if (!ready) return null;
 
   return (
-    <Stack
-      screenOptions={{
-        headerShown: false,
-        animation: 'fade',
-      }}
-    />
+    <>
+      {/* The native project pins UIUserInterfaceStyle to Light, so the status bar
+          stays dark-on-dark in the app's dark theme unless we drive it here. */}
+      <StatusBar
+        barStyle={mode === 'dark' ? 'light-content' : 'dark-content'}
+        backgroundColor={theme.bg}
+      />
+      <Stack
+        screenOptions={{
+          headerShown: false,
+          animation: 'fade',
+          contentStyle: { backgroundColor: theme.bg },
+        }}
+      />
+    </>
   );
 }
 
