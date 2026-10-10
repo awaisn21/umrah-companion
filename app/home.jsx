@@ -16,11 +16,31 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { colors } from '../constants/colors';
 
+const UI = {
+  en: {
+    subtitle: 'Your complete step-by-step guide',
+    continueLabel: 'Continue Reading',
+    readIn: 'Read guide in:',
+    toLight: 'Switch to light theme',
+    toDark: 'Switch to dark theme',
+    openChapter: (title) => `Open chapter: ${title}`,
+  },
+  ur: {
+    subtitle: 'آپ کی مکمل قدم بہ قدم رہنمائی',
+    continueLabel: 'پڑھنا جاری رکھیں',
+    readIn: 'گائیڈ کی زبان:',
+    toLight: 'روشن تھیم پر جائیں',
+    toDark: 'تاریک تھیم پر جائیں',
+    openChapter: (title) => `باب کھولیں: ${title}`,
+  },
+};
+
 export default function HomeScreen() {
   const router = useRouter();
   const { mode, theme, toggleMode, lang, setLang, lastRead } = useAppTheme();
 
   const isUrdu = lang === 'ur';
+  const t = isUrdu ? UI.ur : UI.en;
   const list = useMemo(() => (isUrdu ? chaptersUr : chaptersEn), [isUrdu]);
 
   const lastReadChapter = useMemo(() => {
@@ -44,8 +64,12 @@ export default function HomeScreen() {
             <Text style={[styles.appTitle, { color: theme.text }]}>
               Umrah Companion
             </Text>
-            <Text style={[styles.appSub, { color: theme.muted }]}>
-              Your complete step-by-step guide
+            <Text
+              style={[
+                styles.appSub,
+                { color: theme.muted, fontFamily: isUrdu ? 'NastaliqBold' : 'Poppins-Regular' },
+              ]}>
+              {t.subtitle}
             </Text>
           </View>
           <View style={styles.headerIcons}>
@@ -53,7 +77,7 @@ export default function HomeScreen() {
               style={[styles.iconBtn, { backgroundColor: theme.card, borderColor: theme.border }]}
               onPress={toggleMode}
               accessibilityRole="button"
-              accessibilityLabel={mode === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}>
+              accessibilityLabel={mode === 'dark' ? t.toLight : t.toDark}>
               <Ionicons
                 name={mode === 'dark' ? 'sunny-outline' : 'moon-outline'}
                 size={20}
@@ -71,25 +95,54 @@ export default function HomeScreen() {
         {/* Continue Reading */}
         {lastReadChapter && (
           <TouchableOpacity
-            style={[styles.continueCard, { backgroundColor: theme.card, borderColor: theme.accent }]}
+            style={[
+              styles.continueCard,
+              { backgroundColor: theme.card, borderColor: theme.accent },
+              isUrdu && styles.continueCardRtl,
+            ]}
             activeOpacity={0.8}
+            accessibilityRole="button"
+            accessibilityLabel={`${t.continueLabel}: ${lastReadChapter.title}`}
             onPress={() => openReader(lastRead.chapterId, lastRead.pageIndex)}>
             <View style={[styles.continueAccent, { backgroundColor: theme.accent }]} />
             <View style={styles.continueContent}>
-              <Text style={[styles.continueLabel, { color: theme.accent, fontFamily: 'Poppins-Medium' }]}>
-                Continue Reading
+              <Text
+                style={[
+                  styles.continueLabel,
+                  { color: theme.accent },
+                  isUrdu
+                    ? { fontFamily: 'NastaliqBold', letterSpacing: 0, textTransform: 'none', textAlign: 'right' }
+                    : { fontFamily: 'Poppins-Medium' },
+                ]}>
+                {t.continueLabel}
               </Text>
-              <Text style={[styles.continueTitle, { color: theme.text, fontFamily: 'Poppins-Bold' }]}>
-                {lastReadChapter.titleEn ?? lastReadChapter.title}
+              <Text
+                style={[
+                  styles.continueTitle,
+                  {
+                    color: theme.text,
+                    fontFamily: isUrdu ? 'NastaliqBold' : 'Poppins-Bold',
+                    textAlign: isUrdu ? 'right' : 'left',
+                  },
+                ]}>
+                {lastReadChapter.title}
               </Text>
             </View>
-            <Ionicons name="chevron-forward" size={20} color={theme.muted} />
+            <Ionicons name={isUrdu ? 'chevron-back' : 'chevron-forward'} size={20} color={theme.muted} />
           </TouchableOpacity>
         )}
 
         {/* Language selector */}
-        <Text style={[styles.selectorLabel, { color: theme.text }]}>
-          Read guide in:
+        <Text
+          style={[
+            styles.selectorLabel,
+            {
+              color: theme.text,
+              fontFamily: isUrdu ? 'NastaliqBold' : 'Poppins-Medium',
+              textAlign: isUrdu ? 'right' : 'left',
+            },
+          ]}>
+          {t.readIn}
         </Text>
         <View style={styles.langRow}>
           <TouchableOpacity
@@ -102,6 +155,9 @@ export default function HomeScreen() {
               },
             ]}
             activeOpacity={0.75}
+            accessibilityRole="radio"
+            accessibilityState={{ selected: lang === 'en' }}
+            accessibilityLabel="English"
             onPress={() => setLang('en')}>
             <Text
               style={[
@@ -120,6 +176,9 @@ export default function HomeScreen() {
               },
             ]}
             activeOpacity={0.75}
+            accessibilityRole="radio"
+            accessibilityState={{ selected: isUrdu }}
+            accessibilityLabel="Urdu"
             onPress={() => setLang('ur')}>
             <Text
               style={[
@@ -141,6 +200,9 @@ export default function HomeScreen() {
                 { backgroundColor: theme.card, borderColor: theme.border, shadowColor: theme.text },
               ]}
               activeOpacity={0.82}
+              accessibilityRole="button"
+              accessibilityLabel={t.openChapter(ch.title)}
+              accessibilityHint={ch.description}
               onPress={() => openReader(ch.id)}>
               <ChapterCardIcon name={ch.icon} size={52} color={mode === 'dark' ? theme.accent : colors.chapterColor} />
               <Text
@@ -168,7 +230,16 @@ export default function HomeScreen() {
           ))}
         </View>
 
-        <Text style={[styles.footer, { color: theme.muted, fontFamily: isUrdu ? 'NastaliqBold' : 'Poppins-Regular', textAlign: isUrdu ? 'center' : 'center' }]}>
+        <Text
+          style={[
+            styles.footer,
+            {
+              color: theme.muted,
+              fontFamily: isUrdu ? 'NastaliqBold' : 'Poppins-Regular',
+              fontStyle: isUrdu ? 'normal' : 'italic',
+              lineHeight: isUrdu ? 30 : undefined,
+            },
+          ]}>
           {isUrdu ? 'اللہ آپ کا عمرہ قبول فرمائے' : 'May Allah accept your Umrah'}
         </Text>
       </ScrollView>
@@ -208,9 +279,9 @@ const styles = StyleSheet.create({
     gap: 10,
   },
   iconBtn: {
-    width: 40,
-    height: 40,
-    borderRadius: 20,
+    width: 44,
+    height: 44,
+    borderRadius: 22,
     borderWidth: 1,
     justifyContent: 'center',
     alignItems: 'center',
@@ -220,6 +291,9 @@ const styles = StyleSheet.create({
     width: 40,
     height: 40,
     marginTop: 4,
+  },
+  continueCardRtl: {
+    flexDirection: 'row-reverse',
   },
   continueCard: {
     flexDirection: 'row',
@@ -260,6 +334,7 @@ const styles = StyleSheet.create({
   },
   langPill: {
     flex: 1,
+    minHeight: 44,
     paddingVertical: 12,
     borderRadius: 999,
     borderWidth: 1.5,

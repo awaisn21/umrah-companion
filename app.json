@@ -20,10 +20,16 @@
       }
     },
     "android": {
-      "package": "com.awais239.umrahcompanion"
+      "package": "com.awais239.umrahcompanion",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/images/kaaba.png",
+        "backgroundColor": "#FFFFFF"
+      },
+      "permissions": []
     },
     "ios": {
       "bundleIdentifier": "com.awais239.umrahcompanion",
+      "supportsTablet": false,
       "infoPlist": {
         "ITSAppUsesNonExemptEncryption": false
       }

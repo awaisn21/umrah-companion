@@ -28,7 +28,12 @@ export default function TOCModal({ visible, onClose, chapters, currentChapterId,
               ]}>
               {isUrdu ? 'فہرست' : 'Contents'}
             </Text>
-            <TouchableOpacity onPress={onClose} hitSlop={12} style={styles.closeBtn}>
+            <TouchableOpacity
+              onPress={onClose}
+              hitSlop={12}
+              style={styles.closeBtn}
+              accessibilityRole="button"
+              accessibilityLabel={isUrdu ? 'بند کریں' : 'Close contents'}>
               <Ionicons name="close" size={22} color={theme.muted} />
             </TouchableOpacity>
           </View>
@@ -45,6 +50,10 @@ export default function TOCModal({ visible, onClose, chapters, currentChapterId,
                     isActive && { backgroundColor: theme.card },
                   ]}
                   activeOpacity={0.7}
+                  accessibilityRole="button"
+                  accessibilityLabel={ch.title}
+                  accessibilityHint={ch.description}
+                  accessibilityState={{ selected: isActive }}
                   onPress={() => {
                     onSelectChapter(ch.id);
                     onClose();
@@ -55,6 +64,7 @@ export default function TOCModal({ visible, onClose, chapters, currentChapterId,
                       { backgroundColor: isActive ? theme.accent : theme.card, borderColor: isActive ? theme.accent : theme.border },
                     ]}>
                     <Text
+                      maxFontSizeMultiplier={1.3}
                       style={[
                         styles.badgeText,
                         { color: isActive ? '#FFF4E6' : theme.muted, fontFamily: 'Poppins-Bold' },
@@ -139,6 +149,7 @@ const styles = StyleSheet.create({
   row: {
     flexDirection: 'row',
     alignItems: 'center',
+    minHeight: 44,
     paddingHorizontal: 20,
     paddingVertical: 14,
     borderBottomWidth: StyleSheet.hairlineWidth,

@@ -224,9 +224,18 @@ export default function ReaderScreen() {
   const isUrdu = lang === 'ur';
   const prevLabel = isUrdu ? 'Previous →' : '← Previous';
   const nextLabel = isUrdu ? '← Next' : 'Next →';
+  const prevA11y = isUrdu ? 'پچھلا صفحہ' : 'Previous page';
+  const nextA11y = isUrdu ? 'اگلا صفحہ' : 'Next page';
 
   // Global progress bar (across all chapters)
   const progressPct = totalAllPages > 0 ? Math.min(100, (globalPageNum / totalAllPages) * 100) : 0;
+
+  // Which of the (at most 8) progress dots represents the current page. Mapping
+  // page -> dot guarantees exactly one lit dot; the old dot -> page mapping left
+  // some pages with none.
+  const dotCount = Math.min(total, 8);
+  const activeDot =
+    total <= 8 ? pageIndex : Math.round((pageIndex / Math.max(1, total - 1)) * (dotCount - 1));
 
   // Current section label: first heading on this page
   const currentSection = useMemo(() => {
@@ -254,6 +263,7 @@ export default function ReaderScreen() {
               styles.chapterTitle,
               { color: theme.accent, fontFamily: isUrdu ? 'NastaliqBold' : 'Poppins-Bold' },
             ]}
+            maxFontSizeMultiplier={1.4}
             numberOfLines={1}>
             {chapter.title}
           </Text>
@@ -263,6 +273,7 @@ export default function ReaderScreen() {
                 styles.sectionLabel,
                 { color: theme.muted, fontFamily: isUrdu ? 'NastaliqBold' : 'Poppins-Regular' },
               ]}
+              maxFontSizeMultiplier={1.4}
               numberOfLines={1}>
               {currentSection}
             </Text>
@@ -274,14 +285,16 @@ export default function ReaderScreen() {
             onPress={() => setShowTOC(true)}
             style={styles.topBtn}
             hitSlop={10}
-            accessibilityLabel="Table of contents">
+            accessibilityRole="button"
+            accessibilityLabel={isUrdu ? 'فہرست' : 'Table of contents'}>
             <Ionicons name="list-outline" size={22} color={theme.text} />
           </TouchableOpacity>
           <TouchableOpacity
             onPress={() => setShowSettings(true)}
             style={styles.topBtn}
             hitSlop={10}
-            accessibilityLabel="Reader settings">
+            accessibilityRole="button"
+            accessibilityLabel={isUrdu ? 'مطالعہ کی ترتیبات' : 'Reader settings'}>
             <Ionicons name="settings-outline" size={20} color={theme.text} />
           </TouchableOpacity>
         </View>
@@ -300,14 +313,16 @@ export default function ReaderScreen() {
           style={[
             styles.pageCount,
             { color: theme.muted, fontFamily: isUrdu ? 'NastaliqBold' : 'Poppins-Regular' },
-          ]}>
+          ]}
+          maxFontSizeMultiplier={1.4}
+          numberOfLines={1}>
           {isUrdu
             ? `صفحہ ${toUrduDigits(globalPageNum)} از ${toUrduDigits(totalAllPages)}`
             : `Page ${globalPageNum} of ${totalAllPages}`}
         </Text>
         <View style={styles.dotRow}>
           {Array.from({ length: Math.min(total, 8) }).map((_, i) => {
-            const isActive = total <= 8 ? i === pageIndex : Math.round((i / 7) * (total - 1)) === pageIndex;
+            const isActive = i === activeDot;
             return (
               <View
                 key={i}
@@ -361,16 +376,26 @@ export default function ReaderScreen() {
             <TouchableOpacity
               style={[styles.navBtn, !canGoNext && styles.navDisabled]}
               disabled={!canGoNext}
+              accessibilityRole="button"
+              accessibilityLabel={nextA11y}
+              accessibilityState={{ disabled: !canGoNext }}
               onPress={goNext}>
-              <Text style={[styles.navBtnText, { color: canGoNext ? theme.text : theme.muted, fontFamily: 'Poppins-Medium' }]}>
+              <Text
+                style={[styles.navBtnText, { color: canGoNext ? theme.text : theme.muted, fontFamily: 'Poppins-Medium' }]}
+                maxFontSizeMultiplier={1.4}>
                 {nextLabel}
               </Text>
             </TouchableOpacity>
             <TouchableOpacity
               style={[styles.navBtn, !canGoPrev && styles.navDisabled]}
               disabled={!canGoPrev}
+              accessibilityRole="button"
+              accessibilityLabel={prevA11y}
+              accessibilityState={{ disabled: !canGoPrev }}
               onPress={goPrev}>
-              <Text style={[styles.navBtnText, { color: canGoPrev ? theme.text : theme.muted, fontFamily: 'Poppins-Medium' }]}>
+              <Text
+                style={[styles.navBtnText, { color: canGoPrev ? theme.text : theme.muted, fontFamily: 'Poppins-Medium' }]}
+                maxFontSizeMultiplier={1.4}>
                 {prevLabel}
               </Text>
             </TouchableOpacity>
@@ -380,16 +405,26 @@ export default function ReaderScreen() {
             <TouchableOpacity
               style={[styles.navBtn, !canGoPrev && styles.navDisabled]}
               disabled={!canGoPrev}
+              accessibilityRole="button"
+              accessibilityLabel={prevA11y}
+              accessibilityState={{ disabled: !canGoPrev }}
               onPress={goPrev}>
-              <Text style={[styles.navBtnText, { color: canGoPrev ? theme.text : theme.muted, fontFamily: 'Poppins-Medium' }]}>
+              <Text
+                style={[styles.navBtnText, { color: canGoPrev ? theme.text : theme.muted, fontFamily: 'Poppins-Medium' }]}
+                maxFontSizeMultiplier={1.4}>
                 {prevLabel}
               </Text>
             </TouchableOpacity>
             <TouchableOpacity
               style={[styles.navBtn, !canGoNext && styles.navDisabled]}
               disabled={!canGoNext}
+              accessibilityRole="button"
+              accessibilityLabel={nextA11y}
+              accessibilityState={{ disabled: !canGoNext }}
               onPress={goNext}>
-              <Text style={[styles.navBtnText, { color: canGoNext ? theme.text : theme.muted, fontFamily: 'Poppins-Medium' }]}>
+              <Text
+                style={[styles.navBtnText, { color: canGoNext ? theme.text : theme.muted, fontFamily: 'Poppins-Medium' }]}
+                maxFontSizeMultiplier={1.4}>
                 {nextLabel}
               </Text>
             </TouchableOpacity>
@@ -422,7 +457,9 @@ const styles = StyleSheet.create({
   topBtn: {
     padding: 8,
     minWidth: 44,
+    minHeight: 44,
     alignItems: 'center',
+    justifyContent: 'center',
   },
   topCenter: {
     flex: 1,
@@ -505,6 +542,8 @@ const styles = StyleSheet.create({
     borderTopWidth: StyleSheet.hairlineWidth,
   },
   navBtn: {
+    minHeight: 44,
+    justifyContent: 'center',
     paddingVertical: 10,
     paddingHorizontal: 14,
   },

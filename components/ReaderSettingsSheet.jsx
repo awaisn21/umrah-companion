@@ -40,7 +40,10 @@ export default function ReaderSettingsSheet({ visible, onClose }) {
                   backgroundColor: mode === 'light' ? '#FFF4E6' : 'transparent',
                 },
               ]}
-              activeOpacity={0.75}
+                activeOpacity={0.75}
+              accessibilityRole="radio"
+              accessibilityState={{ selected: mode === 'light' }}
+              accessibilityLabel={isUrdu ? 'روشن تھیم' : 'Light theme'}
               onPress={() => mode !== 'light' && toggleMode()}>
               <Ionicons
                 name="sunny-outline"
@@ -68,6 +71,9 @@ export default function ReaderSettingsSheet({ visible, onClose }) {
                 },
               ]}
               activeOpacity={0.75}
+              accessibilityRole="radio"
+              accessibilityState={{ selected: mode === 'dark' }}
+              accessibilityLabel={isUrdu ? 'تاریک تھیم' : 'Dark theme'}
               onPress={() => mode !== 'dark' && toggleMode()}>
               <Ionicons
                 name="moon-outline"
@@ -109,6 +115,8 @@ export default function ReaderSettingsSheet({ visible, onClose }) {
           </View>
 
           <Slider
+            accessibilityRole="adjustable"
+            accessibilityLabel={isUrdu ? 'حروف کا سائز' : 'Text size'}
             style={styles.slider}
             minimumValue={minScale}
             maximumValue={1.6}
@@ -140,6 +148,8 @@ export default function ReaderSettingsSheet({ visible, onClose }) {
           <TouchableOpacity
             style={[styles.doneBtn, { backgroundColor: theme.accent }]}
             activeOpacity={0.8}
+            accessibilityRole="button"
+            accessibilityLabel={isUrdu ? 'ٹھیک ہے' : 'Done'}
             onPress={onClose}>
             <Text style={[styles.doneBtnText, { fontFamily: isUrdu ? 'NastaliqBold' : 'Poppins-Bold' }]}>
               {isUrdu ? 'ٹھیک ہے' : 'Done'}
