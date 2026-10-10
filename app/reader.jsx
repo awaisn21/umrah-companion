@@ -209,16 +209,21 @@ export default function ReaderScreen() {
 
   // Swipe gesture — horizontal only, passes vertical scroll through to ScrollView
   const swipeRef = useRef({ goPrev: () => {}, goNext: () => {}, canGoPrev: false, canGoNext: false });
-  swipeRef.current = { goPrev, goNext, canGoPrev, canGoNext };
+  swipeRef.current = { goPrev, goNext, canGoPrev, canGoNext, bookIsRtl: lang === 'ur' };
 
   const panResponder = useRef(
     PanResponder.create({
       onMoveShouldSetPanResponder: (_, { dx, dy }) =>
         Math.abs(dx) > 14 && Math.abs(dx) > Math.abs(dy) * 2,
       onPanResponderRelease: (_, { dx, vx }) => {
-        const { goPrev: prev, goNext: next, canGoPrev: cp, canGoNext: cn } = swipeRef.current;
-        if ((dx > 55 || vx > 0.4) && cp) prev();
-        else if ((dx < -55 || vx < -0.4) && cn) next();
+        const handlers = swipeRef.current;
+        const pulledRight = dx > 55 || vx > 0.4;
+        const pulledLeft = dx < -55 || vx < -0.4;
+        // urdu pages turn like an urdu book: pulling right moves forward
+        const forward = handlers.bookIsRtl ? pulledRight : pulledLeft;
+        const backward = handlers.bookIsRtl ? pulledLeft : pulledRight;
+        if (backward && handlers.canGoPrev) handlers.goPrev();
+        else if (forward && handlers.canGoNext) handlers.goNext();
       },
     }),
   ).current;
