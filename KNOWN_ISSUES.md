@@ -2,7 +2,10 @@
 
 ## 1. Urdu body text renders badly on native (Android confirmed, iOS seen earlier)
 
-Status: open, deferred (logged 2026-10-11)
+Status: FIX COMMITTED 2026-10-12 (8762f63), awaiting check on a new Android build.
+Actual cause: the reader's direction:'rtl' wrapper flipped layout on native;
+fontWeight on the bold heading font; bold Nastaliq cut breaking داڑھی.
+Originally logged 2026-10-11.
 Seen on: Android emulator (Pixel_8, API 36), preview build 7e9ec60c. Web renders correctly.
 Screen: reader, chapter 1 page 1 (احرام کی تیاری), dark theme.
 
