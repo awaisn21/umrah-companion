@@ -17,6 +17,7 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   Image,
   PanResponder,
+  Platform,
   ScrollView,
   StyleSheet,
   Text,
@@ -388,7 +389,7 @@ export default function ReaderScreen() {
           style={styles.scroll}
           contentContainerStyle={styles.scrollInner}
           showsVerticalScrollIndicator={false}>
-          <View style={isUrdu ? styles.rtlRoot : undefined}>
+          <View style={isUrdu && Platform.OS === 'web' ? styles.rtlRoot : undefined}>
             {page?.type === 'image_page' ? (
               <View style={styles.imagePageWrap}>
                 <Image source={page.image} style={styles.pdfPreviewImage} resizeMode="contain" />

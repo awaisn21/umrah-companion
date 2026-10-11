@@ -3,7 +3,7 @@ import { StyleSheet, Text } from 'react-native';
 
 export default function ArabicTranslation({ children, lang, color, textScale = 1 }) {
   const isUrdu = lang === 'ur';
-  const fontFamily = isUrdu ? 'NastaliqBold' : 'Poppins-Regular';
+  const fontFamily = isUrdu ? 'NastaliqRegular' : 'Poppins-Regular';
   return (
     <Text
       style={[

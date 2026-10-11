@@ -9,7 +9,7 @@ function toUrduDigits(value) {
 
 export default function ListItems({ items, lang, color, accent, textScale = 1, startAt = 1 }) {
   const align = lang === 'ur' ? 'right' : 'left';
-  const fontFamily = lang === 'ur' ? 'NastaliqBold' : 'Poppins-Regular';
+  const fontFamily = lang === 'ur' ? 'NastaliqRegular' : 'Poppins-Regular';
   const numberSuffix = lang === 'ur' ? '۔' : '.';
   return (
     <View
