@@ -6,7 +6,7 @@ export default function SectionHeading({ children, lang, color, accent, textScal
   const fontFamily = isUrdu ? 'NastaliqBold' : 'Poppins-Bold';
   const align = isUrdu ? 'right' : 'left';
   const fontSize = (isUrdu ? 22 : 16) * textScale;
-  const lineHeight = (isUrdu ? 38 : 20) * textScale;
+  const lineHeight = (isUrdu ? 56 : 20) * textScale;
 
   return (
     <View style={[styles.wrap, isUrdu ? styles.wrapRtl : styles.wrapLtr]}>

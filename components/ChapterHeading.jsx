@@ -11,7 +11,7 @@ export default function ChapterHeading({ children, lang, color, textScale = 1 })
           color,
           fontFamily,
           fontSize: (lang === 'ur' ? 28 : 20) * textScale,
-          lineHeight: (lang === 'ur' ? 48 : 26) * textScale,
+          lineHeight: (lang === 'ur' ? 72 : 26) * textScale,
           textAlign: lang === 'ur' ? 'right' : 'center',
           writingDirection: lang === 'ur' ? 'rtl' : 'ltr',
         },

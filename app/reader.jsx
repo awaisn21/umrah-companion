@@ -6,6 +6,7 @@ import DiagramCard from '../components/DiagramCard';
 import Divider from '../components/Divider';
 import ListItems from '../components/ListItems';
 import ReaderSettingsSheet from '../components/ReaderSettingsSheet';
+import ScrollFade from '../components/ScrollFade';
 import SectionHeading from '../components/SectionHeading';
 import TOCModal from '../components/TOCModal';
 import { useAppTheme } from '../context/ThemeContext';
@@ -129,6 +130,16 @@ export default function ReaderScreen() {
   const [pageIndex, setPageIndex] = useState(0);
   const scrollRef = useRef(null);
 
+  // fade at the bottom edge while there is still text below the fold
+  const [moreBelow, setMoreBelow] = useState(false);
+  const viewportHeight = useRef(0);
+  const contentHeight = useRef(0);
+  const scrolledBy = useRef(0);
+  const refreshMoreBelow = () => {
+    const hidden = contentHeight.current - viewportHeight.current - scrolledBy.current;
+    setMoreBelow(hidden > 12);
+  };
+
   // Global page numbering across all chapters (novel-style)
   const allChapterPageCounts = useMemo(
     () => sourceChapters.map((ch) => normalizePages(ch, lang).length),
@@ -160,6 +171,7 @@ export default function ReaderScreen() {
   // previous page's scroll offset.
   useEffect(() => {
     scrollRef.current?.scrollTo({ y: 0, animated: false });
+    scrolledBy.current = 0;
   }, [chapter.id, pageIndex]);
 
   // Persist last read position
@@ -388,7 +400,20 @@ export default function ReaderScreen() {
           ref={scrollRef}
           style={styles.scroll}
           contentContainerStyle={styles.scrollInner}
-          showsVerticalScrollIndicator={false}>
+          showsVerticalScrollIndicator={false}
+          scrollEventThrottle={32}
+          onLayout={(e) => {
+            viewportHeight.current = e.nativeEvent.layout.height;
+            refreshMoreBelow();
+          }}
+          onContentSizeChange={(_, h) => {
+            contentHeight.current = h;
+            refreshMoreBelow();
+          }}
+          onScroll={(e) => {
+            scrolledBy.current = e.nativeEvent.contentOffset.y;
+            refreshMoreBelow();
+          }}>
           <View style={isUrdu && Platform.OS === 'web' ? styles.rtlRoot : undefined}>
             {page?.type === 'image_page' ? (
               <View style={styles.imagePageWrap}>
@@ -412,6 +437,7 @@ export default function ReaderScreen() {
             )}
           </View>
         </ScrollView>
+        <ScrollFade visible={moreBelow} color={theme.bg} />
       </View>
 
       {/* Bottom navigation: urdu reads right to left, so next sits on the left */}
