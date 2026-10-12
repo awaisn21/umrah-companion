@@ -15,6 +15,7 @@ import {
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { colors } from '../constants/colors';
+import { urduLineHeight } from '../constants/nastaliq';
 
 const UI = {
   en: {
@@ -67,7 +68,11 @@ export default function HomeScreen() {
             <Text
               style={[
                 styles.appSub,
-                { color: theme.muted, fontFamily: isUrdu ? 'NastaliqBold' : 'Poppins-Regular' },
+                {
+                  color: theme.muted,
+                  fontFamily: isUrdu ? 'NastaliqBold' : 'Poppins-Regular',
+                  lineHeight: isUrdu ? urduLineHeight(13) : undefined,
+                },
               ]}>
               {t.subtitle}
             </Text>
@@ -114,7 +119,7 @@ export default function HomeScreen() {
                     ? {
                         fontFamily: 'NastaliqBold',
                         fontSize: 14,
-                        lineHeight: 26,
+                        lineHeight: urduLineHeight(14),
                         letterSpacing: 0,
                         textTransform: 'none',
                         textAlign: 'right',
@@ -130,7 +135,7 @@ export default function HomeScreen() {
                     color: theme.text,
                     fontFamily: isUrdu ? 'NastaliqBold' : 'Poppins-Bold',
                     fontSize: isUrdu ? 18 : 15,
-                    lineHeight: isUrdu ? 32 : 20,
+                    lineHeight: isUrdu ? urduLineHeight(18) : 20,
                     textAlign: isUrdu ? 'right' : 'left',
                   },
                 ]}>
@@ -148,6 +153,7 @@ export default function HomeScreen() {
             {
               color: theme.text,
               fontFamily: isUrdu ? 'NastaliqBold' : 'Poppins-Medium',
+              lineHeight: isUrdu ? urduLineHeight(14) : undefined,
               textAlign: isUrdu ? 'right' : 'left',
             },
           ]}>
@@ -220,6 +226,7 @@ export default function HomeScreen() {
                   {
                     color: mode === 'dark' ? theme.accent : colors.chapterColor,
                     fontFamily: isUrdu ? 'NastaliqBold' : 'Poppins-Bold',
+                    lineHeight: isUrdu ? urduLineHeight(15) : undefined,
                   },
                 ]}>
                 {ch.title}
@@ -230,6 +237,7 @@ export default function HomeScreen() {
                   {
                     color: theme.text,
                     fontFamily: isUrdu ? 'NastaliqBold' : 'Poppins-Regular',
+                    lineHeight: isUrdu ? urduLineHeight(11) : 16,
                     textAlign: isUrdu ? 'right' : 'center',
                   },
                 ]}>
@@ -246,7 +254,7 @@ export default function HomeScreen() {
               color: theme.muted,
               fontFamily: isUrdu ? 'NastaliqBold' : 'Poppins-Regular',
               fontStyle: isUrdu ? 'normal' : 'italic',
-              lineHeight: isUrdu ? 30 : undefined,
+              lineHeight: isUrdu ? urduLineHeight(12) : undefined,
             },
           ]}>
           {isUrdu ? 'اللہ آپ کا عمرہ قبول فرمائے' : 'May Allah accept your Umrah'}

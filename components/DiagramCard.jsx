@@ -1,13 +1,15 @@
 import React from 'react';
 import { Image, StyleSheet, Text, View } from 'react-native';
 import { useAppTheme } from '../context/ThemeContext';
+import { urduLineHeight } from '../constants/nastaliq';
 
 function Label({ children, color, small, lang }) {
   const fontFamily =
     lang === 'ur' ? 'NastaliqBold' : small ? 'Poppins-Regular' : 'Poppins-Medium';
   const textAlign = lang === 'ur' ? 'right' : 'center';
+  const lineHeight = lang === 'ur' ? urduLineHeight(small ? 11 : 12) : undefined;
   return (
-    <Text style={[styles.label, small && styles.labelSmall, { color, fontFamily, textAlign }]}>{children}</Text>
+    <Text style={[styles.label, small && styles.labelSmall, { color, fontFamily, textAlign, lineHeight }]}>{children}</Text>
   );
 }
 
@@ -142,6 +144,7 @@ export default function DiagramCard({ diagramId, lang, theme }) {
                   {
                     color: stroke,
                     fontFamily: lang === 'ur' ? 'NastaliqRegular' : 'Poppins-Medium',
+                    lineHeight: lang === 'ur' ? urduLineHeight(12) : 20,
                     textAlign: lang === 'ur' ? 'right' : 'left',
                     writingDirection: lang === 'ur' ? 'rtl' : 'ltr',
                   },

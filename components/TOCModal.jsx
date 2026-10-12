@@ -10,6 +10,7 @@ import {
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useAppTheme } from '../context/ThemeContext';
+import { urduLineHeight } from '../constants/nastaliq';
 
 export default function TOCModal({ visible, onClose, chapters, currentChapterId, onSelectChapter }) {
   const { theme, lang } = useAppTheme();
@@ -24,7 +25,11 @@ export default function TOCModal({ visible, onClose, chapters, currentChapterId,
             <Text
               style={[
                 styles.title,
-                { color: theme.text, fontFamily: isUrdu ? 'NastaliqBold' : 'Poppins-Bold' },
+                {
+                  color: theme.text,
+                  fontFamily: isUrdu ? 'NastaliqBold' : 'Poppins-Bold',
+                  lineHeight: isUrdu ? urduLineHeight(18) : undefined,
+                },
               ]}>
               {isUrdu ? 'فہرست' : 'Contents'}
             </Text>
@@ -79,6 +84,7 @@ export default function TOCModal({ visible, onClose, chapters, currentChapterId,
                         {
                           color: isActive ? theme.accent : theme.text,
                           fontFamily: isUrdu ? 'NastaliqBold' : 'Poppins-Bold',
+                          lineHeight: isUrdu ? urduLineHeight(15) : undefined,
                           textAlign: isUrdu ? 'right' : 'left',
                         },
                       ]}>
@@ -90,6 +96,7 @@ export default function TOCModal({ visible, onClose, chapters, currentChapterId,
                         {
                           color: theme.muted,
                           fontFamily: isUrdu ? 'NastaliqBold' : 'Poppins-Regular',
+                          lineHeight: isUrdu ? urduLineHeight(12) : undefined,
                           textAlign: isUrdu ? 'right' : 'left',
                         },
                       ]}>

@@ -10,6 +10,7 @@ import {
 import Slider from '@react-native-community/slider';
 import { Ionicons } from '@expo/vector-icons';
 import { useAppTheme } from '../context/ThemeContext';
+import { urduLineHeight } from '../constants/nastaliq';
 
 export default function ReaderSettingsSheet({ visible, onClose }) {
   const { theme, mode, toggleMode, textScale, setTextScale, lang } = useAppTheme();
@@ -18,7 +19,7 @@ export default function ReaderSettingsSheet({ visible, onClose }) {
   // An 11px uppercase label with letter spacing is unreadable in Nastaliq — the
   // transform does nothing and the spacing breaks the letter joins.
   const labelStyle = isUrdu
-    ? { fontFamily: 'NastaliqBold', fontSize: 15, lineHeight: 28, letterSpacing: 0, textTransform: 'none', textAlign: 'right' }
+    ? { fontFamily: 'NastaliqBold', fontSize: 15, lineHeight: urduLineHeight(15), letterSpacing: 0, textTransform: 'none', textAlign: 'right' }
     : { fontFamily: 'Poppins-Medium', textAlign: 'left' };
 
   return (
@@ -63,7 +64,7 @@ export default function ReaderSettingsSheet({ visible, onClose }) {
                     color: mode === 'light' ? theme.text : theme.muted,
                     fontFamily: isUrdu ? 'NastaliqBold' : 'Poppins-Medium',
                     fontSize: isUrdu ? 16 : 14,
-                    lineHeight: isUrdu ? 30 : 18,
+                    lineHeight: isUrdu ? urduLineHeight(16) : 18,
                   },
                 ]}>
                 {isUrdu ? 'روشن' : 'Light'}
@@ -95,7 +96,7 @@ export default function ReaderSettingsSheet({ visible, onClose }) {
                     color: mode === 'dark' ? theme.text : theme.muted,
                     fontFamily: isUrdu ? 'NastaliqBold' : 'Poppins-Medium',
                     fontSize: isUrdu ? 16 : 14,
-                    lineHeight: isUrdu ? 30 : 18,
+                    lineHeight: isUrdu ? urduLineHeight(16) : 18,
                   },
                 ]}>
                 {isUrdu ? 'تاریک' : 'Dark'}
@@ -146,7 +147,7 @@ export default function ReaderSettingsSheet({ visible, onClose }) {
                 color: theme.text,
                 fontFamily: isUrdu ? 'NastaliqBold' : 'Poppins-Regular',
                 fontSize: (isUrdu ? 18 : 13) * textScale,
-                lineHeight: (isUrdu ? 38 : 22) * textScale,
+                lineHeight: isUrdu ? urduLineHeight(18 * textScale) : 22 * textScale,
                 backgroundColor: theme.card,
                 borderColor: theme.border,
               },
@@ -168,7 +169,7 @@ export default function ReaderSettingsSheet({ visible, onClose }) {
                 {
                   fontFamily: isUrdu ? 'NastaliqBold' : 'Poppins-Bold',
                   fontSize: isUrdu ? 18 : 16,
-                  lineHeight: isUrdu ? 32 : 20,
+                  lineHeight: isUrdu ? urduLineHeight(18) : 20,
                 },
               ]}>
               {isUrdu ? 'ٹھیک ہے' : 'Done'}
