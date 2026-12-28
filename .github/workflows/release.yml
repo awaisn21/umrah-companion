@@ -1,0 +1,111 @@
+# builds an unsigned iPhone .ipa and an Android .apk on GitHub's servers
+# and attaches both to a GitHub Release. no paid Apple or Google account needed.
+name: Release builds
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  ios:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install JS packages
+        run: npm ci
+
+      - name: Install pods
+        run: cd ios && pod install
+
+      # no signing here; the user's own Apple ID signs it when sideloading
+      - name: Build app
+        run: |
+          xcodebuild \
+            -workspace ios/UmrahCompanion.xcworkspace \
+            -scheme UmrahCompanion \
+            -configuration Release \
+            -sdk iphoneos \
+            -destination "generic/platform=iOS" \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY=""
+
+      - name: Package ipa
+        run: |
+          mkdir Payload
+          cp -R build/Build/Products/Release-iphoneos/UmrahCompanion.app Payload/
+          zip -qr Umrah-Companion-iOS.ipa Payload
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ios
+          path: Umrah-Companion-iOS.ipa
+
+  android:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: Install JS packages
+        run: npm ci
+
+      - name: Generate android project
+        run: npx expo prebuild --platform android --no-install
+
+      - name: Build apk
+        run: cd android && ./gradlew assembleRelease --no-daemon
+
+      - name: Rename apk
+        run: cp android/app/build/outputs/apk/release/app-release.apk Umrah-Companion-Android.apk
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: android
+          path: Umrah-Companion-Android.apk
+
+  release:
+    needs: [ios, android]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          merge-multiple: true
+
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="${GITHUB_REF_NAME}"
+          if [ "${GITHUB_REF_TYPE}" != "tag" ]
+          then
+            TAG="build-${GITHUB_RUN_NUMBER}"
+          fi
+          gh release create "$TAG" \
+            Umrah-Companion-iOS.ipa \
+            Umrah-Companion-Android.apk \
+            --repo "$GITHUB_REPOSITORY" \
+            --target "$GITHUB_SHA" \
+            --title "Umrah Companion $TAG" \
+            --notes "iPhone: install Umrah-Companion-iOS.ipa with SideStore, AltStore or Sideloadly (free Apple ID, re-sign every 7 days). Android: download Umrah-Companion-Android.apk and allow installing unknown apps."
