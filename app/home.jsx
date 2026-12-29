@@ -1,4 +1,5 @@
 import ChapterCardIcon from '../components/ChapterCardIcon';
+import InstallHint from '../components/InstallHint';
 import { useAppTheme } from '../context/ThemeContext';
 import { chapters as chaptersEn } from '../data/english';
 import { chapters as chaptersUr } from '../data/urdu';
@@ -96,6 +97,8 @@ export default function HomeScreen() {
             />
           </View>
         </View>
+
+        <InstallHint lang={lang} theme={theme} />
 
         {/* Continue Reading */}
         {lastReadChapter && (

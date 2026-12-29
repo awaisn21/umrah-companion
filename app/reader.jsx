@@ -18,7 +18,6 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   Image,
   PanResponder,
-  Platform,
   ScrollView,
   StyleSheet,
   Text,
@@ -414,7 +413,7 @@ export default function ReaderScreen() {
             scrolledBy.current = e.nativeEvent.contentOffset.y;
             refreshMoreBelow();
           }}>
-          <View style={isUrdu && Platform.OS === 'web' ? styles.rtlRoot : undefined}>
+          <View>
             {page?.type === 'image_page' ? (
               <View style={styles.imagePageWrap}>
                 <Image source={page.image} style={styles.pdfPreviewImage} resizeMode="contain" />
@@ -534,9 +533,6 @@ const styles = StyleSheet.create({
     paddingHorizontal: 20,
     paddingTop: 4,
     paddingBottom: 28,
-  },
-  rtlRoot: {
-    direction: 'rtl',
   },
   imagePageWrap: {
     alignItems: 'center',
