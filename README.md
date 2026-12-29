@@ -1,50 +1,29 @@
-# Welcome to your Expo app 👋
+# Umrah Companion
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+A step by step Umrah guide in Urdu and English. Ihram, Tawaf, Sa'i and Halq, with the duas in Arabic and their meaning. It works offline, so it keeps going in Makkah when the signal drops.
 
-## Get started
+## Get the app
 
-1. Install dependencies
+**Android**
+[Download the APK](https://github.com/awaisn21/umrah-companion/releases/latest/download/Umrah-Companion-Android.apk). Open it on your phone and allow "install unknown apps" when asked.
 
-   ```bash
-   npm install
-   ```
+**iPhone, or any phone**
+Open the web app in Safari, tap the Share button, then **Add to Home Screen**. It gets its own icon, opens full screen and works offline after the first visit.
 
-2. Start the app
+Web app: _link coming soon_
 
-   ```bash
-   npx expo start
-   ```
+All builds are on the [Releases page](https://github.com/awaisn21/umrah-companion/releases).
 
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
+## For developers
 
 ```bash
-npm run reset-project
+npm install
+npx expo start          # dev server
+npm run build:web       # installable web app into dist/
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+- **Web app:** `scripts/build-web.mjs` exports the Expo web build and adds the manifest, home screen icons and an offline service worker. `vercel.json` deploys it.
+- **Release builds:** run **Release builds** in the Actions tab, or push a `v*` tag. GitHub builds an Android `.apk` and an unsigned iPhone `.ipa` and attaches both to a release.
+- **Known issues:** see [KNOWN_ISSUES.md](KNOWN_ISSUES.md).
 
-## Learn more
-
-To learn more about developing your project with Expo, look at the following resources:
-
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
-
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+The religious content is still waiting for a scholar's review. Please report any mistake you spot by opening an issue.
