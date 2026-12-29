@@ -25,8 +25,9 @@ jobs:
       - name: Install JS packages
         run: npm ci
 
-      - name: Install pods
-        run: cd ios && pod install
+      # regenerate ios from app.json so pods always match the installed packages
+      - name: Generate ios project
+        run: npx expo prebuild --platform ios --clean
 
       # no signing here; the user's own Apple ID signs it when sideloading
       - name: Build app
