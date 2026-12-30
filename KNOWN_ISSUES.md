@@ -68,3 +68,11 @@ iOS changes are only verified via JS bundle export until space is freed.
 - Chapter 2, last page: Urdu and English diverge on the makrooh-time guidance.
 - Chapter 2, page 3 (English): Arabic dua inline in a prose paragraph,
   renders in the Latin font.
+
+## 4. Dependency advisories (logged 2026-12-31)
+
+`npm audit --omit=dev` lists 44 advisories. Nearly all are in Expo's build
+tooling (CLI, config plugins, xmldom, Windows-only cross-spawn) and never ship
+in the app. Two reach the bundle: query-string and decode-uri-component via
+@react-navigation, both client-side denial of service on malformed URLs, with
+no data exposure. The real fix is an Expo SDK upgrade; do it before a store launch.

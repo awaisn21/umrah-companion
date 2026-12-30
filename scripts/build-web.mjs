@@ -39,6 +39,16 @@ const headTags = `
     <meta name="apple-mobile-web-app-title" content="Umrah" />
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />`;
 
+const loaderStyle = `
+    <style>
+      html, body { background: #F3E9DA; }
+      @media (prefers-color-scheme: dark) { html, body { background: #2C2C2C; } }
+      .uc-boot { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; }
+      .uc-ring { width: 34px; height: 34px; border-radius: 50%; border: 3px solid rgba(201, 168, 76, 0.25); border-top-color: #C9A84C; animation: uc-spin 0.9s linear infinite; }
+      @keyframes uc-spin { to { transform: rotate(360deg); } }
+      @media (prefers-reduced-motion: reduce) { .uc-ring { animation-duration: 2.4s; } }
+    </style>`;
+
 const swScript = `
   <script>
     if ('serviceWorker' in navigator) {
@@ -50,7 +60,9 @@ const swScript = `
 
 const indexPath = join(DIST, 'index.html');
 let html = readFileSync(indexPath, 'utf8');
-html = html.replace('</head>', headTags + '\n  </head>');
+html = html.replace('</head>', headTags + loaderStyle + '\n  </head>');
+// a soft spinner fills the gap until the app's first paint replaces it
+html = html.replace('<div id="root"></div>', '<div id="root"><div class="uc-boot" aria-label="Loading"><div class="uc-ring"></div></div></div>');
 html = html.replace('</body>', swScript + '\n</body>');
 // safari ignores viewport-fit without this, and the notch would cover the header
 html = html.replace('shrink-to-fit=no', 'shrink-to-fit=no, viewport-fit=cover');
@@ -58,9 +70,12 @@ writeFileSync(indexPath, html);
 
 // precache everything the export produced, so the guide opens offline after one visit
 const skip = new Set(['metadata.json', 'sw.js']);
+// expo ships every icon font; the app only draws Ionicons, so skip the other ~4 MB
+const unusedIconFont = (url) => url.includes('/vector-icons/') && url.includes('/Fonts/') && url.includes('/Ionicons.') === false;
 const files = listFiles(DIST)
     .map((f) => '/' + relative(DIST, f).split('\\').join('/'))
-    .filter((url) => skip.has(url.slice(1)) === false);
+    .filter((url) => skip.has(url.slice(1)) === false)
+    .filter((url) => unusedIconFont(url) === false);
 
 const fingerprint = createHash('sha256');
 let i = 0;

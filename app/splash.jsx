@@ -4,6 +4,7 @@ import {
   Animated,
   Dimensions,
   Image,
+  Pressable,
   StatusBar,
   StyleSheet,
   Text,
@@ -27,26 +28,27 @@ export default function SplashRoute() {
   useEffect(() => {
     Animated.sequence([
       // 1. Bismillah fades in
-      Animated.timing(bismillahOpacity, { toValue: 1, duration: 600, useNativeDriver: true }),
+      Animated.timing(bismillahOpacity, { toValue: 1, duration: 300, useNativeDriver: true }),
       // 2. Kaaba ring scales up + fades in
       Animated.parallel([
-        Animated.timing(ringOpacity, { toValue: 1, duration: 700, useNativeDriver: true }),
-        Animated.spring(ringScale, { toValue: 1, friction: 6, tension: 50, useNativeDriver: true }),
+        Animated.timing(ringOpacity, { toValue: 1, duration: 400, useNativeDriver: true }),
+        Animated.timing(ringScale, { toValue: 1, duration: 400, useNativeDriver: true }),
       ]),
       // 3. Title
-      Animated.timing(titleOpacity, { toValue: 1, duration: 500, useNativeDriver: true }),
+      Animated.timing(titleOpacity, { toValue: 1, duration: 250, useNativeDriver: true }),
       // 4. Tagline
-      Animated.timing(tagOpacity, { toValue: 1, duration: 400, useNativeDriver: true }),
+      Animated.timing(tagOpacity, { toValue: 1, duration: 200, useNativeDriver: true }),
     ]).start();
 
-    const t = setTimeout(() => router.replace('/home'), 3000);
+    const t = setTimeout(() => router.replace('/home'), 1500);
     return () => clearTimeout(t);
     // `router` is a module-level singleton and the Animated values come from
     // refs, so every dependency here is stable: the effect still runs once.
   }, [bismillahOpacity, ringOpacity, ringScale, router, tagOpacity, titleOpacity]);
 
   return (
-    <View style={styles.bg}>
+    // tap anywhere to skip straight to the guide
+    <Pressable style={styles.bg} onPress={() => router.replace('/home')} accessibilityLabel="Open the guide">
       <StatusBar barStyle="dark-content" backgroundColor="#F3E9DA" />
 
       {/* Bismillah */}
@@ -85,7 +87,7 @@ export default function SplashRoute() {
       <Animated.View style={[styles.tagWrap, { opacity: tagOpacity }]}>
         <Text style={styles.tag}>Read  ·  Learn  ·  Perform</Text>
       </Animated.View>
-    </View>
+    </Pressable>
   );
 }
 

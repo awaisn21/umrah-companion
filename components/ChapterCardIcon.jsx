@@ -20,7 +20,10 @@ export default function ChapterCardIcon({ name, size = 56, color = '#8B1A1A' }) 
     case 'sai':
     case 'halq':
       return (
+        // safari keeps a tinted image's old colour until it is rebuilt,
+        // so a new key per colour makes the theme switch repaint at once
         <Image
+          key={color}
           source={source}
           style={{
             width: iconSize,

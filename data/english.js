@@ -332,7 +332,7 @@ export const chapters = [
           {
             type: 'body',
             text:
-              'Maqam Ibrahim is the historic stone on which Prophet Ibrahim (AS) stood to build the Kaaba. This stone was brought down from Paradise; it would rise as the walls grew higher. Today it is kept in a glass enclosure in front of the Kaaba — the footprints of Ibrahim ﷺ are clearly visible on it.',
+              'Maqam Ibrahim is the historic stone on which Prophet Ibrahim (AS) stood to build the Kaaba. This stone was brought down from Paradise; it would rise as the walls grew higher. Today it is kept in a glass enclosure in front of the Kaaba — the footprints of Ibrahim (AS) are clearly visible on it.',
           },
           {
             type: 'body',

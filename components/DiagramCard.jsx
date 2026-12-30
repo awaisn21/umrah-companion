@@ -80,6 +80,7 @@ export default function DiagramCard({ diagramId, lang, theme }) {
           // The diagrams are dark line art on a transparent background, which
           // all but disappears on the dark card. Tint them to the body colour
           // in dark mode; light mode keeps the artwork exactly as drawn.
+          key={mode}
           style={[styles.image, mode === 'dark' && { tintColor: theme.text }]}
           resizeMode="contain"
         />
