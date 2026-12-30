@@ -37,3 +37,6 @@ yarn-error.*
 *.tsbuildinfo
 
 app-example
+
+# python cache from scripts/diagrams
+__pycache__/
