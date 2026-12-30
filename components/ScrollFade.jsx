@@ -1,3 +1,4 @@
+import { Ionicons } from '@expo/vector-icons';
 import React from 'react';
 import { StyleSheet, View } from 'react-native';
 
@@ -6,7 +7,7 @@ import { StyleSheet, View } from 'react-native';
 const BANDS = 14;
 const BAND_HEIGHT = 4;
 
-export default function ScrollFade({ visible, color })
+export default function ScrollFade({ visible, color, arrowColor })
 {
     if (visible === false)
     {
@@ -32,6 +33,10 @@ export default function ScrollFade({ visible, color })
     return (
         <View pointerEvents="none" style={styles.wrap}>
             {bands}
+            {/* clean strip so the arrow never sits on top of letters */}
+            <View style={[styles.strip, { backgroundColor: color }]} />
+            {/* faint hint that the page keeps going */}
+            <Ionicons name="chevron-down" size={18} color={arrowColor} style={styles.arrow} />
         </View>
     );
 }
@@ -42,5 +47,14 @@ const styles = StyleSheet.create({
         left: 0,
         right: 0,
         bottom: 0,
+    },
+    strip: {
+        height: 22,
+    },
+    arrow: {
+        position: 'absolute',
+        bottom: 2,
+        alignSelf: 'center',
+        opacity: 0.5,
     },
 });

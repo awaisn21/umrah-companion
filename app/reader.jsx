@@ -436,7 +436,7 @@ export default function ReaderScreen() {
             )}
           </View>
         </ScrollView>
-        <ScrollFade visible={moreBelow} color={theme.bg} />
+        <ScrollFade visible={moreBelow} color={theme.bg} arrowColor={theme.text} />
       </View>
 
       {/* Bottom navigation: urdu reads right to left, so next sits on the left */}
