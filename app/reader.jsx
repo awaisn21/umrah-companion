@@ -155,6 +155,8 @@ export default function ReaderScreen() {
   const globalPageNum = globalOffset + pageIndex + 1;
 
   useEffect(() => {
+    // new chapter or language starts at its first page
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setPageIndex(0);
   }, [chapterId, lang]);
 
@@ -162,6 +164,7 @@ export default function ReaderScreen() {
   useEffect(() => {
     const requestedPage = Number(params.page);
     if (!isNaN(requestedPage)) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setPageIndex(Math.max(0, Math.min(pages.length - 1, requestedPage)));
     }
   }, [params.page, pages.length]);
@@ -221,9 +224,13 @@ export default function ReaderScreen() {
 
   // Swipe gesture — horizontal only, passes vertical scroll through to ScrollView
   const swipeRef = useRef({ goPrev: () => {}, goNext: () => {}, canGoPrev: false, canGoNext: false });
-  swipeRef.current = { goPrev, goNext, canGoPrev, canGoNext, bookIsRtl: lang === 'ur' };
+  useEffect(() => {
+    swipeRef.current = { goPrev, goNext, canGoPrev, canGoNext, bookIsRtl: lang === 'ur' };
+  });
 
-  const panResponder = useRef(
+  // the ref is only read when a swipe ends, not while rendering
+  // eslint-disable-next-line react-hooks/refs
+  const [panResponder] = useState(() =>
     PanResponder.create({
       onMoveShouldSetPanResponder: (_, { dx, dy }) =>
         Math.abs(dx) > 14 && Math.abs(dx) > Math.abs(dy) * 2,
@@ -238,7 +245,7 @@ export default function ReaderScreen() {
         else if (forward && handlers.canGoNext) handlers.goNext();
       },
     }),
-  ).current;
+  );
 
   const page = pages[pageIndex];
   const isUrdu = lang === 'ur';

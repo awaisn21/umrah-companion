@@ -76,7 +76,9 @@ export default function InstallHint({ lang, theme })
             return undefined;
         }
 
+        // navigator only exists after mount, so this has to run here
         const kind = detectDevice();
+        // eslint-disable-next-line react-hooks/set-state-in-effect
         setDevice(kind);
         // desktop only shows the tip once chrome says installing is possible
         if (kind !== 'other')

@@ -1,5 +1,5 @@
 import { useRouter } from 'expo-router';
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   Animated,
   Dimensions,
@@ -19,11 +19,11 @@ export default function SplashRoute() {
   const router = useRouter();
 
   // Five independent Animated values for staggered reveal
-  const bismillahOpacity = useRef(new Animated.Value(0)).current;
-  const ringScale = useRef(new Animated.Value(0.82)).current;
-  const ringOpacity = useRef(new Animated.Value(0)).current;
-  const titleOpacity = useRef(new Animated.Value(0)).current;
-  const tagOpacity = useRef(new Animated.Value(0)).current;
+  const bismillahOpacity = useState(() => new Animated.Value(0))[0];
+  const ringScale = useState(() => new Animated.Value(0.82))[0];
+  const ringOpacity = useState(() => new Animated.Value(0))[0];
+  const titleOpacity = useState(() => new Animated.Value(0))[0];
+  const tagOpacity = useState(() => new Animated.Value(0))[0];
 
   useEffect(() => {
     Animated.sequence([
