@@ -76,3 +76,7 @@ tooling (CLI, config plugins, xmldom, Windows-only cross-spawn) and never ship
 in the app. Two reach the bundle: query-string and decode-uri-component via
 @react-navigation, both client-side denial of service on malformed URLs, with
 no data exposure. The real fix is an Expo SDK upgrade; do it before a store launch.
+
+## Content source (31 Dec 2026)
+- All guide text now follows Nadeem Shafi's booklet word for word (`content/source_urdu.md`). English is a faithful translation of it.
+- The scan we have ends mid-sentence on page 15 (نفلی طواف). Page 16 onwards is missing; the last sentence is closed with "۔" for now.
