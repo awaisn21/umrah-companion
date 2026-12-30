@@ -10,7 +10,7 @@ A step by step Umrah guide in Urdu and English. Ihram, Tawaf, Sa'i and Halq, wit
 **iPhone, or any phone**
 Open the web app in Safari, tap the Share button, then **Add to Home Screen**. It gets its own icon, opens full screen and works offline after the first visit.
 
-Web app: _link coming soon_
+Web app: **[umrah-companion-gray.vercel.app](https://umrah-companion-gray.vercel.app)**
 
 All builds are on the [Releases page](https://github.com/awaisn21/umrah-companion/releases).
 
