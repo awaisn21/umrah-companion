@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Image, StyleSheet, Text, View } from 'react-native';
 import { useAppTheme } from '../context/ThemeContext';
 import { urduLineHeight } from '../constants/nastaliq';
@@ -14,45 +14,32 @@ function Label({ children, color, small, lang }) {
 }
 
 const IMAGE_MAP = {
-  ihram_garment: require('../assets/images/ihram.png'),
-  tawaf_direction: require('../assets/images/tawaf.png'),
-  safa_marwa: require("../assets/images/sa'i png.png"),
   umrah_overview: require('../assets/images/guide_diagram.png'),
 };
 
-const LABELS = {
+// finished illustrations, drawn by scripts/diagrams/*.py, one per language and theme
+const ILLUSTRATIONS = {
   ihram_garment: {
-    en: { upper: "Upper sheet (Ridā')", lower: 'Lower wrap (Izār)' },
-    ur: { upper: 'اوپر کا کپڑا (ردا)', lower: 'نیچے کا لِفاف (ازار)' },
+    ratio: 1050 / 900,
+    label: { en: 'Ihram for men and women', ur: 'مردوں اور خواتین کا احرام' },
+    en: { light: require('../assets/images/diagrams/ihram-en-light.png'), dark: require('../assets/images/diagrams/ihram-en-dark.png') },
+    ur: { light: require('../assets/images/diagrams/ihram-ur-light.png'), dark: require('../assets/images/diagrams/ihram-ur-dark.png') },
   },
   tawaf_direction: {
-    en: {
-      hajar: 'Ḥajar al-Aswad',
-      rukn: 'Rukn Yamānī',
-      hatim: 'Ḥatīm',
-      maqam: 'Maqām Ibrāhīm',
-      ccw: 'Walk counter‑clockwise — Kaaba on your left',
-    },
-    ur: {
-      hajar: 'حجر اسود',
-      rukn: 'رکن یمانی',
-      hatim: 'حطیم',
-      maqam: 'مقام ابراہیم',
-      ccw: 'گھڑی کی مخالف سمت میں چلیں — کعبہ بائیں طرف رہے',
-    },
+    ratio: 1050 / 1130,
+    label: { en: 'The Kaaba and its parts, with the direction of Tawaf', ur: 'کعبہ کے حصے اور طواف کی سمت' },
+    en: { light: require('../assets/images/diagrams/kaaba-en-light.png'), dark: require('../assets/images/diagrams/kaaba-en-dark.png') },
+    ur: { light: require('../assets/images/diagrams/kaaba-ur-light.png'), dark: require('../assets/images/diagrams/kaaba-ur-dark.png') },
   },
   safa_marwa: {
-    en: {
-      safa: 'Ṣafā',
-      marwa: 'Marwah',
-      run: 'Men: quick pace between green markers',
-    },
-    ur: {
-      safa: 'صفا',
-      marwa: 'مروہ',
-      run: 'مرد: سبز نشانوں کے درمیان تیز چال',
-    },
+    ratio: 1050 / 840,
+    label: { en: "Sa'i: seven walks from Safa to Marwah", ur: 'سعی: صفا سے مروہ تک سات چکر' },
+    en: { light: require('../assets/images/diagrams/sai-en-light.png'), dark: require('../assets/images/diagrams/sai-en-dark.png') },
+    ur: { light: require('../assets/images/diagrams/sai-ur-light.png'), dark: require('../assets/images/diagrams/sai-ur-dark.png') },
   },
+};
+
+const LABELS = {
   umrah_overview: {
     en: {
       title: 'Umrah — overview',
@@ -67,10 +54,31 @@ const LABELS = {
 
 export default function DiagramCard({ diagramId, lang, theme }) {
   const { mode } = useAppTheme();
+  // width of the card, so illustrations get an exact height instead of aspectRatio
+  const [artWidth, setArtWidth] = useState(0);
   const stroke = theme.text;
   const L = LABELS[diagramId];
   const lc = lang === 'ur' ? 'ur' : 'en';
   const source = IMAGE_MAP[diagramId];
+
+  const art = ILLUSTRATIONS[diagramId];
+  if (art !== undefined)
+  {
+    const picture = art[lc][mode === 'dark' ? 'dark' : 'light'];
+    return (
+      <View
+        style={[styles.artCard, { borderColor: theme.border, backgroundColor: theme.card }]}
+        onLayout={(e) => setArtWidth(e.nativeEvent.layout.width)}>
+        <Image
+          source={picture}
+          style={{ width: artWidth, height: artWidth / art.ratio }}
+          resizeMode="contain"
+          accessibilityRole="image"
+          accessibilityLabel={art.label[lc]}
+        />
+      </View>
+    );
+  }
 
   return (
     <View style={[styles.card, { borderColor: theme.border, backgroundColor: theme.card }]}>
@@ -85,52 +93,6 @@ export default function DiagramCard({ diagramId, lang, theme }) {
           resizeMode="contain"
         />
       ) : null}
-      {diagramId === 'ihram_garment' && (
-        <>
-          <Label color={stroke} lang={lang}>
-            {L[lc].upper}
-          </Label>
-          <Label color={stroke} small lang={lang}>
-            {L[lc].lower}
-          </Label>
-        </>
-      )}
-      {diagramId === 'tawaf_direction' && (
-        <>
-          <Label color={stroke} small lang={lang}>
-            {L[lc].ccw}
-          </Label>
-          <View style={styles.tawafLegend}>
-            <Label color={stroke} small lang={lang}>
-              {lc === 'en' ? `${L[lc].hajar} — bottom right` : `${L[lc].hajar} — نچلا دائیں`}
-            </Label>
-            <Label color={stroke} small lang={lang}>
-              {lc === 'en' ? `${L[lc].rukn} — bottom left` : `${L[lc].rukn} — نچلا بائیں`}
-            </Label>
-            <Label color={stroke} small lang={lang}>
-              {lc === 'en' ? `${L[lc].hatim} — top (curve)` : `${L[lc].hatim} — اوپر (کمان)`}
-            </Label>
-            <Label color={stroke} small lang={lang}>
-              {lc === 'en' ? `${L[lc].maqam} — outside circuit` : `${L[lc].maqam} — طواف سے باہر`}
-            </Label>
-          </View>
-        </>
-      )}
-      {diagramId === 'safa_marwa' && (
-        <>
-          <View style={styles.rowLegend}>
-            <Label color={stroke} lang={lang}>
-              {L[lc].safa}
-            </Label>
-            <Label color={stroke} lang={lang}>
-              {L[lc].marwa}
-            </Label>
-          </View>
-          <Label color={stroke} small lang={lang}>
-            {L[lc].run}
-          </Label>
-        </>
-      )}
       {diagramId === 'umrah_overview' && (
         <>
           <Label color={stroke} lang={lang}>
@@ -161,6 +123,12 @@ export default function DiagramCard({ diagramId, lang, theme }) {
 }
 
 const styles = StyleSheet.create({
+  artCard: {
+    borderWidth: 1,
+    borderRadius: 14,
+    marginVertical: 12,
+    overflow: 'hidden',
+  },
   card: {
     borderWidth: 1,
     borderRadius: 14,
