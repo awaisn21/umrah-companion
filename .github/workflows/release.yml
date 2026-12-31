@@ -13,9 +13,14 @@ permissions:
 
 jobs:
   ios:
-    runs-on: macos-15
+    # expo sdk 58 needs swift 6.2, which ships with xcode 26
+    runs-on: macos-26
     steps:
       - uses: actions/checkout@v4
+
+      - uses: maxim-lobanov/setup-xcode@v1
+        with:
+          xcode-version: latest-stable
 
       - uses: actions/setup-node@v4
         with:
